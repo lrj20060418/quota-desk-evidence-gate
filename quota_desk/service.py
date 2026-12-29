@@ -92,7 +92,7 @@ class QuotaService:
     def _require_user(self, data: dict[str, Any], user_id: str) -> dict[str, Any]:
         user = data["users"].get(user_id)
         if user is None:
-            raise QuotaError("user_not_found", f"用户不存在: {user_id}")
+            raise QuotaError("user_not_found", f"用户不存在: {user_id}，请先开户")
         return user
 
     def _require_job(self, data: dict[str, Any], job_id: str) -> dict[str, Any]:
