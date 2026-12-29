@@ -1,4 +1,4 @@
-"""JSON 持久化。"""
+"""JSON 持久化。写入时先落临时文件再替换。"""
 
 from __future__ import annotations
 
