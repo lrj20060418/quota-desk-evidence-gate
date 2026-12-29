@@ -1,4 +1,4 @@
-"""命令行入口。"""
+"""命令行入口。输出统一为 JSON。"""
 
 from __future__ import annotations
 
