@@ -1,0 +1,95 @@
+{
+  "rule_version": "1.0.0",
+  "decision": "pass",
+  "target_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "evidence_file": "test-report.json",
+  "evidence_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "reasons": [],
+  "findings": [],
+  "required_presence": [
+    {
+      "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+      "file": "tests/test_service.py",
+      "name": "test_submit_rejects_insufficient_balance",
+      "exists": true,
+      "skipped": false,
+      "line": 20
+    },
+    {
+      "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+      "file": "tests/test_service.py",
+      "name": "test_submit_rejects_non_positive_pages",
+      "exists": true,
+      "skipped": false,
+      "line": 28
+    },
+    {
+      "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+      "file": "tests/test_service.py",
+      "name": "test_cancel_refunds_queued_job",
+      "exists": true,
+      "skipped": false,
+      "line": 35
+    },
+    {
+      "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+      "file": "tests/test_service.py",
+      "name": "test_top_up_rejects_non_positive",
+      "exists": true,
+      "skipped": false,
+      "line": 52
+    },
+    {
+      "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+      "file": "tests/test_service.py",
+      "name": "test_create_user_rejects_blank_name",
+      "exists": true,
+      "skipped": false,
+      "line": 59
+    },
+    {
+      "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+      "file": "tests/test_cli.py",
+      "name": "test_cli_submit_insufficient",
+      "exists": true,
+      "skipped": false,
+      "line": 15
+    },
+    {
+      "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+      "file": "tests/test_web.py",
+      "name": "test_web_create_user_and_reject_overdraft",
+      "exists": true,
+      "skipped": false,
+      "line": 10
+    }
+  ],
+  "rerun": {
+    "command": [
+      "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-o",
+      "addopts=",
+      "-v",
+      "--tb=line",
+      "tests/test_service.py::test_submit_rejects_insufficient_balance",
+      "tests/test_service.py::test_submit_rejects_non_positive_pages",
+      "tests/test_service.py::test_cancel_refunds_queued_job",
+      "tests/test_service.py::test_top_up_rejects_non_positive",
+      "tests/test_service.py::test_create_user_rejects_blank_name",
+      "tests/test_cli.py::test_cli_submit_insufficient",
+      "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+    ],
+    "returncode": 0,
+    "results": {
+      "tests/test_service.py::test_submit_rejects_insufficient_balance": "passed",
+      "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+      "tests/test_service.py::test_cancel_refunds_queued_job": "passed",
+      "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+      "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+      "tests/test_cli.py::test_cli_submit_insufficient": "passed",
+      "tests/test_web.py::test_web_create_user_and_reject_overdraft": "passed"
+    }
+  }
+}

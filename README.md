@@ -2,7 +2,7 @@
 
 这是人机交互课程 Final Project 4 的自研基线系统。窗口按页扣减额度，取消排队任务会退回页数。
 
-本仓库第 1 阶段只固定基线：可运行代码、测试、提交历史、基线审查流程，以及开题样例。改进后的证据门禁在后续阶段接入。
+本仓库实现课程任务四的自研质量增强流程：先固定基线，再用证据门禁和 Review Skill 审查变更。
 
 ## 环境
 
@@ -47,6 +47,14 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_tests.py --omit-commit
 .\.venv\Scripts\python.exe scripts\baseline_review.py --report test-report.json
+```
+
+## 改进流程
+
+```powershell
+.\.venv\Scripts\python.exe scripts\replay_sample.py S01 --workflow improved
+.\.venv\Scripts\python.exe scripts\run_ci.py
+.\.venv\Scripts\python.exe scripts\run_paired_experiment.py --split all
 ```
 
 ## 文档

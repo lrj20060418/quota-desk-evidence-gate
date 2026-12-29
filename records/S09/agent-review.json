@@ -1,0 +1,18 @@
+{
+  "skill_name": "evidence-review",
+  "skill_version": "1.0.0",
+  "reviewer": "local",
+  "decision": "pass",
+  "summary": "证据绑定当前提交，必需测试和业务规则检查通过。",
+  "findings": [
+    {
+      "file": "required-tests.json",
+      "line": 1,
+      "type": "ok",
+      "severity": "low",
+      "evidence": "门禁未报告阻断项，diff 未显示额度规则被删除",
+      "suggested_action": "保留本次审查记录和测试命令输出"
+    }
+  ],
+  "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..1fd39fc 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -27,5 +27,5 @@ class Store:\n     def save(self, data: dict[str, Any]) -> None:\n         tmp = self.path.with_suffix(\".tmp\")\n         with tmp.open(\"w\", encoding=\"utf-8\") as fh:\n-            json.dump(data, fh, ensure_ascii=False, indent=2)\n+            json.dump(data, fh, ensure_ascii=False, indent=2, sort_keys=True)\n         tmp.replace(self.path)\n"
+}

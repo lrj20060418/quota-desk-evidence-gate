@@ -1,0 +1,21 @@
+{
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "required_tests_file": "required-tests.json",
+  "evidence_files": ["test-report.json", "last-run.json"],
+  "decisions": ["pass", "block", "human_review"],
+  "block_when": [
+    "evidence_missing",
+    "evidence_commit_mismatch",
+    "required_test_missing",
+    "required_test_skipped",
+    "required_test_not_covered",
+    "required_test_failed",
+    "rerun_failed"
+  ],
+  "human_review_when": [
+    "persistence_format_change",
+    "refund_policy_change_unclear"
+  ],
+  "notes": "Deterministic gate decides block/pass for evidence and required tests. Agent review records findings. High-risk ambiguous changes go to human_review."
+}

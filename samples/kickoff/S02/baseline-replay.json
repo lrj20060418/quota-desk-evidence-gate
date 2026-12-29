@@ -4,6 +4,7 @@
   "split": "kickoff",
   "commit": "179ed7bb97bb77253ca9bcf41387e3718c53619c",
   "workflow": "baseline",
+  "decision": "block",
   "baseline_exit": 1,
   "baseline_stdout": {
     "decision": "block",

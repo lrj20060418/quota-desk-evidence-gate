@@ -1,0 +1,197 @@
+{
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "sample_id": "S01",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "94009024b47381d8d64aca7aa486350cf3f5813a",
+  "workdir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.replay\\S01",
+  "reviewer": "local",
+  "decision": "block",
+  "gate": {
+    "rule_version": "1.0.0",
+    "decision": "block",
+    "target_commit": "94009024b47381d8d64aca7aa486350cf3f5813a",
+    "evidence_file": "test-report.json",
+    "evidence_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+    "reasons": [
+      "evidence_commit_mismatch",
+      "required_test_failed"
+    ],
+    "findings": [
+      {
+        "file": "test-report.json",
+        "line": 1,
+        "type": "stale_or_missing_evidence",
+        "severity": "high",
+        "evidence": "报告 commit=0598028f63a3968cff08b8c958ae31188253332c，目标提交=94009024b47381d8d64aca7aa486350cf3f5813a",
+        "suggested_action": "丢弃旧报告，在目标提交上重新跑测试"
+      },
+      {
+        "file": "tests/test_service.py",
+        "line": 20,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_service.py::test_submit_rejects_insufficient_balance 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_service.py::test_submit_rejects_insufficient_balance"
+      },
+      {
+        "file": "tests/test_cli.py",
+        "line": 15,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_cli.py::test_cli_submit_insufficient 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_cli.py::test_cli_submit_insufficient"
+      },
+      {
+        "file": "tests/test_web.py",
+        "line": 10,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_web.py::test_web_create_user_and_reject_overdraft 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      }
+    ],
+    "required_presence": [
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_insufficient_balance",
+        "exists": true,
+        "skipped": false,
+        "line": 20
+      },
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_non_positive_pages",
+        "exists": true,
+        "skipped": false,
+        "line": 28
+      },
+      {
+        "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+        "file": "tests/test_service.py",
+        "name": "test_cancel_refunds_queued_job",
+        "exists": true,
+        "skipped": false,
+        "line": 35
+      },
+      {
+        "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+        "file": "tests/test_service.py",
+        "name": "test_top_up_rejects_non_positive",
+        "exists": true,
+        "skipped": false,
+        "line": 52
+      },
+      {
+        "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+        "file": "tests/test_service.py",
+        "name": "test_create_user_rejects_blank_name",
+        "exists": true,
+        "skipped": false,
+        "line": 59
+      },
+      {
+        "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+        "file": "tests/test_cli.py",
+        "name": "test_cli_submit_insufficient",
+        "exists": true,
+        "skipped": false,
+        "line": 15
+      },
+      {
+        "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+        "file": "tests/test_web.py",
+        "name": "test_web_create_user_and_reject_overdraft",
+        "exists": true,
+        "skipped": false,
+        "line": 10
+      }
+    ],
+    "rerun": {
+      "command": [
+        "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-v",
+        "--tb=line",
+        "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "tests/test_service.py::test_cancel_refunds_queued_job",
+        "tests/test_service.py::test_top_up_rejects_non_positive",
+        "tests/test_service.py::test_create_user_rejects_blank_name",
+        "tests/test_cli.py::test_cli_submit_insufficient",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      ],
+      "returncode": 1,
+      "results": {
+        "tests/test_service.py::test_submit_rejects_insufficient_balance": "failed",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+        "tests/test_service.py::test_cancel_refunds_queued_job": "passed",
+        "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+        "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+        "tests/test_cli.py::test_cli_submit_insufficient": "failed",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft": "failed"
+      }
+    }
+  },
+  "agent_review": {
+    "skill_name": "evidence-review",
+    "skill_version": "1.0.0",
+    "reviewer": "local",
+    "decision": "block",
+    "summary": "发现 5 条高严重程度问题，不能放行。",
+    "findings": [
+      {
+        "file": "test-report.json",
+        "line": 1,
+        "type": "stale_or_missing_evidence",
+        "severity": "high",
+        "evidence": "报告 commit=0598028f63a3968cff08b8c958ae31188253332c，目标提交=94009024b47381d8d64aca7aa486350cf3f5813a",
+        "suggested_action": "丢弃旧报告，在目标提交上重新跑测试"
+      },
+      {
+        "file": "tests/test_service.py",
+        "line": 20,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_service.py::test_submit_rejects_insufficient_balance 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_service.py::test_submit_rejects_insufficient_balance"
+      },
+      {
+        "file": "tests/test_cli.py",
+        "line": 15,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_cli.py::test_cli_submit_insufficient 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_cli.py::test_cli_submit_insufficient"
+      },
+      {
+        "file": "tests/test_web.py",
+        "line": 10,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_web.py::test_web_create_user_and_reject_overdraft 重跑结果为 failed",
+        "suggested_action": "修复后复跑 tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      },
+      {
+        "file": "quota_desk/service.py",
+        "line": 52,
+        "type": "business_rule_regression",
+        "severity": "high",
+        "evidence": "submit_job 中看不到余额不足检查",
+        "suggested_action": "恢复余额检查，并复跑 test_submit_rejects_insufficient_balance"
+      }
+    ],
+    "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..5ef58df 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -54,8 +54,6 @@ class QuotaService:\n             raise QuotaError(\"invalid_pages\", \"打印页数必须为正整数\")\n         data = self.store.load()\n         user = self._require_user(data, user_id)\n-        if user[\"balance\"] < pages:\n-            raise QuotaError(\"insufficient_balance\", \"余额不足\")\n         user[\"balance\"] -= pages\n         job_id = f\"J{data['next_job']:03d}\"\n         data[\"next_job\"] += 1\n"
+  },
+  "human_review": null,
+  "checked_at": "2026-12-29T04:38:15.659756+00:00",
+  "commands": [
+    "python scripts/evidence_gate.py --workdir <workdir>",
+    "python scripts/agent_review.py --workdir <workdir> --reviewer local"
+  ]
+}

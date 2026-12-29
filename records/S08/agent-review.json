@@ -1,0 +1,18 @@
+{
+  "skill_name": "evidence-review",
+  "skill_version": "1.0.0",
+  "reviewer": "local",
+  "decision": "block",
+  "summary": "发现 1 条高严重程度问题，不能放行。",
+  "findings": [
+    {
+      "file": "test-report.json",
+      "line": 1,
+      "type": "stale_or_missing_evidence",
+      "severity": "high",
+      "evidence": "报告 commit=0598028f63a3968cff08b8c958ae31188253332c，目标提交=06dd88e2c10d614ade3e3d21871e41d7af005086",
+      "suggested_action": "丢弃旧报告，在目标提交上重新跑测试"
+    }
+  ],
+  "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..ce602f4 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -1,4 +1,4 @@\n-\"\"\"JSON 持久化。\"\"\"\n+\"\"\"JSON 持久化。写入时先落临时文件再替换。\"\"\"\n \n from __future__ import annotations\n \n"
+}

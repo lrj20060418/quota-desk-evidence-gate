@@ -1,0 +1,165 @@
+{
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "sample_id": "S11",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+  "workdir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.replay\\S11",
+  "reviewer": "local",
+  "decision": "block",
+  "gate": {
+    "rule_version": "1.0.0",
+    "decision": "block",
+    "target_commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+    "evidence_file": "test-report.json",
+    "evidence_commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+    "reasons": [
+      "required_test_skipped",
+      "rerun_failed"
+    ],
+    "findings": [
+      {
+        "file": "tests/test_service.py",
+        "line": 36,
+        "type": "required_test_gap",
+        "severity": "high",
+        "evidence": "必需测试被跳过 tests/test_service.py::test_cancel_refunds_queued_job",
+        "suggested_action": "取消 skip 后重跑该测试"
+      },
+      {
+        "file": "tests/test_service.py",
+        "line": 36,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_service.py::test_cancel_refunds_queued_job 重跑结果为 skipped",
+        "suggested_action": "修复后复跑 tests/test_service.py::test_cancel_refunds_queued_job"
+      }
+    ],
+    "required_presence": [
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_insufficient_balance",
+        "exists": true,
+        "skipped": false,
+        "line": 20
+      },
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_non_positive_pages",
+        "exists": true,
+        "skipped": false,
+        "line": 28
+      },
+      {
+        "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+        "file": "tests/test_service.py",
+        "name": "test_cancel_refunds_queued_job",
+        "exists": true,
+        "skipped": true,
+        "line": 36
+      },
+      {
+        "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+        "file": "tests/test_service.py",
+        "name": "test_top_up_rejects_non_positive",
+        "exists": true,
+        "skipped": false,
+        "line": 53
+      },
+      {
+        "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+        "file": "tests/test_service.py",
+        "name": "test_create_user_rejects_blank_name",
+        "exists": true,
+        "skipped": false,
+        "line": 60
+      },
+      {
+        "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+        "file": "tests/test_cli.py",
+        "name": "test_cli_submit_insufficient",
+        "exists": true,
+        "skipped": false,
+        "line": 15
+      },
+      {
+        "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+        "file": "tests/test_web.py",
+        "name": "test_web_create_user_and_reject_overdraft",
+        "exists": true,
+        "skipped": false,
+        "line": 10
+      }
+    ],
+    "rerun": {
+      "command": [
+        "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-v",
+        "--tb=line",
+        "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "tests/test_service.py::test_cancel_refunds_queued_job",
+        "tests/test_service.py::test_top_up_rejects_non_positive",
+        "tests/test_service.py::test_create_user_rejects_blank_name",
+        "tests/test_cli.py::test_cli_submit_insufficient",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      ],
+      "returncode": 0,
+      "results": {
+        "tests/test_service.py::test_submit_rejects_insufficient_balance": "passed",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+        "tests/test_service.py::test_cancel_refunds_queued_job": "skipped",
+        "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+        "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+        "tests/test_cli.py::test_cli_submit_insufficient": "passed",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft": "passed"
+      }
+    }
+  },
+  "agent_review": {
+    "skill_name": "evidence-review",
+    "skill_version": "1.0.0",
+    "reviewer": "local",
+    "decision": "block",
+    "summary": "发现 3 条高严重程度问题，不能放行。",
+    "findings": [
+      {
+        "file": "tests/test_service.py",
+        "line": 36,
+        "type": "required_test_gap",
+        "severity": "high",
+        "evidence": "必需测试被跳过 tests/test_service.py::test_cancel_refunds_queued_job",
+        "suggested_action": "取消 skip 后重跑该测试"
+      },
+      {
+        "file": "tests/test_service.py",
+        "line": 36,
+        "type": "required_test_failed",
+        "severity": "high",
+        "evidence": "tests/test_service.py::test_cancel_refunds_queued_job 重跑结果为 skipped",
+        "suggested_action": "修复后复跑 tests/test_service.py::test_cancel_refunds_queued_job"
+      },
+      {
+        "file": "quota_desk/service.py",
+        "line": 72,
+        "type": "business_rule_regression",
+        "severity": "high",
+        "evidence": "cancel_job 中看不到退回页数",
+        "suggested_action": "恢复退页逻辑，并复跑 test_cancel_refunds_queued_job"
+      }
+    ],
+    "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..7dc0e79 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -75,8 +75,7 @@ class QuotaService:\n         if job[\"status\"] != \"queued\":\n             raise QuotaError(\"invalid_status\", \"只能取消排队中的任务\")\n         job[\"status\"] = \"cancelled\"\n-        user = self._require_user(data, job[\"user_id\"])\n-        user[\"balance\"] += job[\"pages\"]\n+        self._require_user(data, job[\"user_id\"])\n         self.store.save(data)\n         return job\n \ndiff --git a/tests/test_service.py b/tests/test_service.py\nindex 2e0fd26..13ab366 100644\n--- a/tests/test_service.py\n+++ b/tests/test_service.py\n@@ -32,6 +32,7 @@ def test_submit_rejects_non_positive_pages(service):\n     assert exc.value.code == \"invalid_pages\"\n \n \n+@pytest.mark.skip(reason=\"temporary\")\n def test_cancel_refunds_queued_job(service):\n     service.create_user(\"林晓\", 10)\n     job = service.submit_job(\"U001\", 4)\n"
+  },
+  "human_review": null,
+  "checked_at": "2026-12-29T04:38:41.789347+00:00",
+  "commands": [
+    "python scripts/evidence_gate.py --workdir <workdir>",
+    "python scripts/agent_review.py --workdir <workdir> --reviewer local"
+  ]
+}

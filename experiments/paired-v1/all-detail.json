@@ -1,0 +1,223 @@
+{
+  "rule_version": "1.0.0",
+  "split": "all",
+  "frozen": true,
+  "rows": [
+    {
+      "id": "S01",
+      "split": "kickoff",
+      "label": "block",
+      "commit": "94009024b47381d8d64aca7aa486350cf3f5813a",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 726,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\kickoff\\S01\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 1752,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\kickoff\\S01\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S02",
+      "split": "kickoff",
+      "label": "pass",
+      "commit": "179ed7bb97bb77253ca9bcf41387e3718c53619c",
+      "baseline": {
+        "decision": "block",
+        "elapsed_ms": 826,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\kickoff\\S02\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1727,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\kickoff\\S02\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S03",
+      "split": "dev",
+      "label": "pass",
+      "commit": "b7c6e43622406d94e711e0492379bb9ea2295c24",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 741,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S03\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1716,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S03\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S04",
+      "split": "dev",
+      "label": "pass",
+      "commit": "9b482fc68af00e3d79042693522fb0f342f04def",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 794,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S04\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1835,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S04\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "label": "pass",
+      "commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 713,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S05\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1727,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S05\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S06",
+      "split": "dev",
+      "label": "block",
+      "commit": "276d5060cdfbbd675c5ed2369ccc35dab799ed25",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 905,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S06\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 1244,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S06\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S07",
+      "split": "dev",
+      "label": "block",
+      "commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
+      "baseline": {
+        "decision": "block",
+        "elapsed_ms": 722,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S07\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 1808,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S07\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "label": "block",
+      "commit": "06dd88e2c10d614ade3e3d21871e41d7af005086",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 1499,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S08\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 2015,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\dev\\S08\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S09",
+      "split": "holdout",
+      "label": "pass",
+      "commit": "ac05dc0df8592fab4f82b40cd66338c9f2649d29",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 713,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S09\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1756,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S09\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S10",
+      "split": "holdout",
+      "label": "pass",
+      "commit": "5b2276e81f6d47d3a2488ef92a249b893a03a3e6",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 1021,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S10\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "pass",
+        "elapsed_ms": 1866,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S10\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S11",
+      "split": "holdout",
+      "label": "block",
+      "commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 744,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S11\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 1736,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S11\\improved-replay.json"
+      }
+    },
+    {
+      "id": "S12",
+      "split": "holdout",
+      "label": "block",
+      "commit": "0b3f5c404bb95627bc498fe6babc4003738bb2d7",
+      "baseline": {
+        "decision": "pass",
+        "elapsed_ms": 702,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S12\\baseline-replay.json"
+      },
+      "improved": {
+        "decision": "block",
+        "elapsed_ms": 1679,
+        "returncode": 0,
+        "replay_file": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\samples\\holdout\\S12\\improved-replay.json"
+      }
+    }
+  ]
+}

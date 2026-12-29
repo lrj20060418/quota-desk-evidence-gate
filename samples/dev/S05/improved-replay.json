@@ -1,0 +1,14 @@
+{
+  "sample_id": "S05",
+  "label": "pass",
+  "split": "dev",
+  "commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "workflow": "improved",
+  "decision": "pass",
+  "elapsed_ms": 1080,
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "record_dir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\records\\S05",
+  "gate_reasons": [],
+  "agent_summary": "证据绑定当前提交，必需测试和业务规则检查通过。"
+}

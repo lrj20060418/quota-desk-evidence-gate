@@ -4,6 +4,7 @@
   "split": "dev",
   "commit": "06dd88e2c10d614ade3e3d21871e41d7af005086",
   "workflow": "baseline",
+  "decision": "pass",
   "baseline_exit": 0,
   "baseline_stdout": {
     "decision": "pass",

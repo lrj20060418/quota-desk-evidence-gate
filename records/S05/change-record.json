@@ -1,0 +1,129 @@
+{
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "sample_id": "S05",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "workdir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.replay\\S05",
+  "reviewer": "local",
+  "decision": "pass",
+  "gate": {
+    "rule_version": "1.0.0",
+    "decision": "pass",
+    "target_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+    "evidence_file": "test-report.json",
+    "evidence_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+    "reasons": [],
+    "findings": [],
+    "required_presence": [
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_insufficient_balance",
+        "exists": true,
+        "skipped": false,
+        "line": 20
+      },
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_non_positive_pages",
+        "exists": true,
+        "skipped": false,
+        "line": 28
+      },
+      {
+        "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+        "file": "tests/test_service.py",
+        "name": "test_cancel_refunds_queued_job",
+        "exists": true,
+        "skipped": false,
+        "line": 35
+      },
+      {
+        "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+        "file": "tests/test_service.py",
+        "name": "test_top_up_rejects_non_positive",
+        "exists": true,
+        "skipped": false,
+        "line": 52
+      },
+      {
+        "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+        "file": "tests/test_service.py",
+        "name": "test_create_user_rejects_blank_name",
+        "exists": true,
+        "skipped": false,
+        "line": 59
+      },
+      {
+        "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+        "file": "tests/test_cli.py",
+        "name": "test_cli_submit_insufficient",
+        "exists": true,
+        "skipped": false,
+        "line": 15
+      },
+      {
+        "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+        "file": "tests/test_web.py",
+        "name": "test_web_create_user_and_reject_overdraft",
+        "exists": true,
+        "skipped": false,
+        "line": 10
+      }
+    ],
+    "rerun": {
+      "command": [
+        "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-v",
+        "--tb=line",
+        "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "tests/test_service.py::test_cancel_refunds_queued_job",
+        "tests/test_service.py::test_top_up_rejects_non_positive",
+        "tests/test_service.py::test_create_user_rejects_blank_name",
+        "tests/test_cli.py::test_cli_submit_insufficient",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      ],
+      "returncode": 0,
+      "results": {
+        "tests/test_service.py::test_submit_rejects_insufficient_balance": "passed",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+        "tests/test_service.py::test_cancel_refunds_queued_job": "passed",
+        "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+        "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+        "tests/test_cli.py::test_cli_submit_insufficient": "passed",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft": "passed"
+      }
+    }
+  },
+  "agent_review": {
+    "skill_name": "evidence-review",
+    "skill_version": "1.0.0",
+    "reviewer": "local",
+    "decision": "pass",
+    "summary": "证据绑定当前提交，必需测试和业务规则检查通过。",
+    "findings": [
+      {
+        "file": "required-tests.json",
+        "line": 1,
+        "type": "ok",
+        "severity": "low",
+        "evidence": "门禁未报告阻断项，diff 未显示额度规则被删除",
+        "suggested_action": "保留本次审查记录和测试命令输出"
+      }
+    ],
+    "diff_excerpt": "diff --git a/README.md b/README.md\nindex 0ee1beb..43eee15 100644\n--- a/README.md\n+++ b/README.md\n@@ -49,3 +49,5 @@ python -m venv .venv\n - [第 1 阶段开题](docs/01-kickoff.md)\n - [基线流程与缺陷](docs/02-baseline.md)\n - [样例标注规则](docs/03-labeling-rules.md)\n+\n+窗口操作时，先开户再提交打印。\n"
+  },
+  "human_review": null,
+  "checked_at": "2026-12-29T04:38:25.749737+00:00",
+  "commands": [
+    "python scripts/evidence_gate.py --workdir <workdir>",
+    "python scripts/agent_review.py --workdir <workdir> --reviewer local"
+  ]
+}

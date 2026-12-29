@@ -1,0 +1,20 @@
+{
+  "frozen": true,
+  "frozen_at": "2026-12-29",
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "labeling_rules_version": "1.0.0",
+  "tuned_on": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08"],
+  "holdout": ["S09", "S10", "S11", "S12"],
+  "dev_result": {
+    "S01": "block",
+    "S02": "pass",
+    "S03": "pass",
+    "S04": "pass",
+    "S05": "pass",
+    "S06": "block",
+    "S07": "block",
+    "S08": "block"
+  },
+  "notes": "开发样例全部与标签一致后冻结。此后才允许改进流程读取留出样例。"
+}
