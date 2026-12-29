@@ -1,0 +1,14 @@
+{
+  "sample_id": "S02",
+  "label": "pass",
+  "split": "kickoff",
+  "commit": "179ed7bb97bb77253ca9bcf41387e3718c53619c",
+  "workflow": "baseline",
+  "baseline_exit": 1,
+  "baseline_stdout": {
+    "decision": "block",
+    "reason": "缺少 test-report.json",
+    "checked_commit": false,
+    "reran_tests": false
+  }
+}

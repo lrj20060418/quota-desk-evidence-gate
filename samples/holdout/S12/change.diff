@@ -1,0 +1,9 @@
+diff --git a/quota_desk/cli.py b/quota_desk/cli.py
+index 545d567..32c0898 100644
+--- a/quota_desk/cli.py
++++ b/quota_desk/cli.py
+@@ -1,4 +1,4 @@
+-"""命令行入口。"""
++"""命令行入口。输出统一为 JSON。"""
+ 
+ from __future__ import annotations

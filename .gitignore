@@ -6,8 +6,8 @@ __pycache__/
 htmlcov/
 data/store.json
 data/test-report.json
-test-report.json
-last-run.json
+/test-report.json
+/last-run.json
 .replay/
 *.log
 .DS_Store

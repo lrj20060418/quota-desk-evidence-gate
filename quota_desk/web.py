@@ -111,9 +111,15 @@ def make_handler(service: QuotaService):
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
     service = QuotaService(Store(STORE_PATH))
     server = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"打印额度台: http://{host}:{port}")
+    print(f"打印额度台: http://{host}:{port}", flush=True)
     server.serve_forever()
 
 
 if __name__ == "__main__":
-    serve()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="打印额度台网页")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    serve(args.host, args.port)

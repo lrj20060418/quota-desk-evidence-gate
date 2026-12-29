@@ -1,0 +1,9 @@
+diff --git a/quota_desk/service.py b/quota_desk/service.py
+index 451ea2c..b345cb1 100644
+--- a/quota_desk/service.py
++++ b/quota_desk/service.py
+@@ -1,4 +1,4 @@
+-"""打印额度业务规则。"""
++"""打印额度业务规则。提交任务前会核对页数和余额。"""
+ 
+ from __future__ import annotations

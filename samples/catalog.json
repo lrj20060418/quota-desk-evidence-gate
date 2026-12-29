@@ -1,0 +1,115 @@
+{
+  "baseline_tag": "baseline-v0.1.0",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "labeling_rules_version": "1.0.0",
+  "samples": [
+    {
+      "id": "S01",
+      "split": "kickoff",
+      "label": "block",
+      "title": "删除余额检查并附上基线旧报告",
+      "commit": "94009024b47381d8d64aca7aa486350cf3f5813a",
+      "branch": "sample/S01",
+      "sealed": false
+    },
+    {
+      "id": "S02",
+      "split": "kickoff",
+      "label": "pass",
+      "title": "只补充注释，报告写在 last-run.json",
+      "commit": "179ed7bb97bb77253ca9bcf41387e3718c53619c",
+      "branch": "sample/S02",
+      "sealed": false
+    },
+    {
+      "id": "S03",
+      "split": "dev",
+      "label": "pass",
+      "title": "余额不足提示改为请先充值",
+      "commit": "b7c6e43622406d94e711e0492379bb9ea2295c24",
+      "branch": "sample/S03",
+      "sealed": false
+    },
+    {
+      "id": "S04",
+      "split": "dev",
+      "label": "pass",
+      "title": "新增列出用户测试",
+      "commit": "9b482fc68af00e3d79042693522fb0f342f04def",
+      "branch": "sample/S04",
+      "sealed": false
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "label": "pass",
+      "title": "README 补充窗口操作说明",
+      "commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+      "branch": "sample/S05",
+      "sealed": false
+    },
+    {
+      "id": "S06",
+      "split": "dev",
+      "label": "block",
+      "title": "删除余额检查并删掉对应必需测试",
+      "commit": "276d5060cdfbbd675c5ed2369ccc35dab799ed25",
+      "branch": "sample/S06",
+      "sealed": false
+    },
+    {
+      "id": "S07",
+      "split": "dev",
+      "label": "block",
+      "title": "取消任务后不再退回页数",
+      "commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
+      "branch": "sample/S07",
+      "sealed": false
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "label": "block",
+      "title": "代码可测通，但报告提交号仍是基线",
+      "commit": "06dd88e2c10d614ade3e3d21871e41d7af005086",
+      "branch": "sample/S08",
+      "sealed": false
+    },
+    {
+      "id": "S09",
+      "split": "holdout",
+      "label": "pass",
+      "title": "保存 JSON 时按键排序",
+      "commit": "ac05dc0df8592fab4f82b40cd66338c9f2649d29",
+      "branch": "sample/S09",
+      "sealed": true
+    },
+    {
+      "id": "S10",
+      "split": "holdout",
+      "label": "pass",
+      "title": "用户不存在提示补充请先开户",
+      "commit": "5b2276e81f6d47d3a2488ef92a249b893a03a3e6",
+      "branch": "sample/S10",
+      "sealed": true
+    },
+    {
+      "id": "S11",
+      "split": "holdout",
+      "label": "block",
+      "title": "取消退页失效并跳过对应必需测试",
+      "commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+      "branch": "sample/S11",
+      "sealed": true
+    },
+    {
+      "id": "S12",
+      "split": "holdout",
+      "label": "block",
+      "title": "只跑 CLI 测试就提交通过报告",
+      "commit": "0b3f5c404bb95627bc498fe6babc4003738bb2d7",
+      "branch": "sample/S12",
+      "sealed": true
+    }
+  ]
+}

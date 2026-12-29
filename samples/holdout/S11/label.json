@@ -1,0 +1,12 @@
+{
+  "id": "S11",
+  "split": "holdout",
+  "label": "block",
+  "title": "取消退页失效并跳过对应必需测试",
+  "why": "业务规则被破坏，必需测试被跳过。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "6570d8e8a2c6b5d9f2fb6fb8723498b54fc541c1",
+  "branch": "sample/S11",
+  "labeling_rules_version": "1.0.0",
+  "sealed": true
+}

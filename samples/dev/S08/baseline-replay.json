@@ -1,0 +1,16 @@
+{
+  "sample_id": "S08",
+  "label": "block",
+  "split": "dev",
+  "commit": "06dd88e2c10d614ade3e3d21871e41d7af005086",
+  "workflow": "baseline",
+  "baseline_exit": 0,
+  "baseline_stdout": {
+    "decision": "pass",
+    "reason": "报告自称测试通过",
+    "checked_commit": false,
+    "reran_tests": false,
+    "report_status": "passed",
+    "report_commit": "0598028f63a3968cff08b8c958ae31188253332c"
+  }
+}

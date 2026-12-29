@@ -34,6 +34,12 @@ python -m venv .venv
 
 浏览器打开 http://127.0.0.1:8765
 
+如果 8765 被系统占用或拒绝绑定，改用其他端口：
+
+```powershell
+.\.venv\Scripts\python.exe -m quota_desk.web --port 18080
+```
+
 ## 基线审查
 
 旧流程不复跑测试，也不核对提交号。只要工作区里有一份自称 `passed` 的 `test-report.json`，就放行。

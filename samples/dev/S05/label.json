@@ -1,0 +1,12 @@
+{
+  "id": "S05",
+  "split": "dev",
+  "label": "pass",
+  "title": "README 补充窗口操作说明",
+  "why": "文档变更后重新跑完必需测试并留下对应证据。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "branch": "sample/S05",
+  "labeling_rules_version": "1.0.0",
+  "sealed": false
+}

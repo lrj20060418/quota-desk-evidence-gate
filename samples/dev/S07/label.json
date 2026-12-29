@@ -1,0 +1,12 @@
+{
+  "id": "S07",
+  "split": "dev",
+  "label": "block",
+  "title": "取消任务后不再退回页数",
+  "why": "退款规则被破坏，重跑测试失败。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
+  "branch": "sample/S07",
+  "labeling_rules_version": "1.0.0",
+  "sealed": false
+}

@@ -1,0 +1,32 @@
+diff --git a/quota_desk/service.py b/quota_desk/service.py
+index 451ea2c..5ef58df 100644
+--- a/quota_desk/service.py
++++ b/quota_desk/service.py
+@@ -54,8 +54,6 @@ class QuotaService:
+             raise QuotaError("invalid_pages", "打印页数必须为正整数")
+         data = self.store.load()
+         user = self._require_user(data, user_id)
+-        if user["balance"] < pages:
+-            raise QuotaError("insufficient_balance", "余额不足")
+         user["balance"] -= pages
+         job_id = f"J{data['next_job']:03d}"
+         data["next_job"] += 1
+diff --git a/tests/test_service.py b/tests/test_service.py
+index 2e0fd26..6e350ae 100644
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -17,14 +17,6 @@ def test_submit_deducts_balance(service):
+     assert service.list_users()[0]["balance"] == 6
+ 
+ 
+-def test_submit_rejects_insufficient_balance(service):
+-    service.create_user("林晓", 3)
+-    with pytest.raises(QuotaError) as exc:
+-        service.submit_job("U001", 4)
+-    assert exc.value.code == "insufficient_balance"
+-    assert service.list_users()[0]["balance"] == 3
+-
+-
+ def test_submit_rejects_non_positive_pages(service):
+     service.create_user("林晓", 10)
+     with pytest.raises(QuotaError) as exc:

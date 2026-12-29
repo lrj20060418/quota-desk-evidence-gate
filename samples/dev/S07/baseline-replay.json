@@ -1,0 +1,16 @@
+{
+  "sample_id": "S07",
+  "label": "block",
+  "split": "dev",
+  "commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
+  "workflow": "baseline",
+  "baseline_exit": 1,
+  "baseline_stdout": {
+    "decision": "block",
+    "reason": "报告未声明通过",
+    "checked_commit": false,
+    "reran_tests": false,
+    "report_status": "failed",
+    "report_commit": "26fc7b178e87a1b980d304249515018ec8a5bed6"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "S10",
+  "split": "holdout",
+  "label": "pass",
+  "title": "用户不存在提示补充请先开户",
+  "why": "只改提示文案，错误码和测试保持不变。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "5b2276e81f6d47d3a2488ef92a249b893a03a3e6",
+  "branch": "sample/S10",
+  "labeling_rules_version": "1.0.0",
+  "sealed": true
+}

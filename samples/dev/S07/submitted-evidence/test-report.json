@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
+  "command": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe -m pytest -q --tb=no",
+  "returncode": 1,
+  "stdout": "......F....                                                              [100%]\n=========================== short test summary info ===========================\nFAILED tests/test_service.py::test_cancel_refunds_queued_job - assert 6 == 10\n",
+  "stderr": ""
+}

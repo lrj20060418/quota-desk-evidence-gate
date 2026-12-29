@@ -1,0 +1,9 @@
+diff --git a/quota_desk/store.py b/quota_desk/store.py
+index 9143830..ce602f4 100644
+--- a/quota_desk/store.py
++++ b/quota_desk/store.py
+@@ -1,4 +1,4 @@
+-"""JSON 持久化。"""
++"""JSON 持久化。写入时先落临时文件再替换。"""
+ 
+ from __future__ import annotations

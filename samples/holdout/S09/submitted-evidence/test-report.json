@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "commit": "ac05dc0df8592fab4f82b40cd66338c9f2649d29",
+  "command": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe -m pytest -q --tb=no",
+  "returncode": 0,
+  "stdout": "...........                                                              [100%]\n",
+  "stderr": ""
+}

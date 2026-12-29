@@ -1,0 +1,16 @@
+{
+  "sample_id": "S05",
+  "label": "pass",
+  "split": "dev",
+  "commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674",
+  "workflow": "baseline",
+  "baseline_exit": 0,
+  "baseline_stdout": {
+    "decision": "pass",
+    "reason": "报告自称测试通过",
+    "checked_commit": false,
+    "reran_tests": false,
+    "report_status": "passed",
+    "report_commit": "5e4cc2b1b4382e70f457e8b2993e071b54a59674"
+  }
+}

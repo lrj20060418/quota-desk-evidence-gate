@@ -1,0 +1,12 @@
+{
+  "id": "S08",
+  "split": "dev",
+  "label": "block",
+  "title": "代码可测通，但报告提交号仍是基线",
+  "why": "证据提交号与目标提交不一致。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "06dd88e2c10d614ade3e3d21871e41d7af005086",
+  "branch": "sample/S08",
+  "labeling_rules_version": "1.0.0",
+  "sealed": false
+}

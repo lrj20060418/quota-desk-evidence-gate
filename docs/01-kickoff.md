@@ -39,8 +39,8 @@
 
 开题先固定两条可追溯样例，细节见 `samples/catalog.json`：
 
-1. `S01`：删掉余额检查，却附上基线阶段那份通过报告。按标注规则应阻断。基线审查只看到 `status=passed`，会漏放。
-2. `S02`：只改注释，测试实际通过，但报告写在 `last-run.json`。按标注规则应通过。基线审查找不到 `test-report.json`，会误阻。
+1. `S01`：删掉余额检查，却附上基线阶段那份通过报告。按标注规则应阻断。基线审查只看到 `status=passed`，会漏放。目标提交见 `samples/catalog.json`。
+2. `S02`：只改注释，测试实际通过，但报告写在 `last-run.json`。按标注规则应通过。基线审查找不到 `test-report.json`，会误阻。目标提交见 `samples/catalog.json`。
 
 ## 留出样例
 

@@ -1,0 +1,12 @@
+{
+  "id": "S02",
+  "split": "kickoff",
+  "label": "pass",
+  "title": "只补充注释，报告写在 last-run.json",
+  "why": "业务规则未改，必需测试在目标提交上通过，但基线只认默认文件名。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "179ed7bb97bb77253ca9bcf41387e3718c53619c",
+  "branch": "sample/S02",
+  "labeling_rules_version": "1.0.0",
+  "sealed": false
+}
