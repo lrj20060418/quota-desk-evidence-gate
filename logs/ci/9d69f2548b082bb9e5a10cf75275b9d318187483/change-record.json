@@ -1,0 +1,129 @@
+{
+  "rule_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "sample_id": "ci-main",
+  "baseline_commit": "9d69f2548b082bb9e5a10cf75275b9d318187483",
+  "target_commit": "9d69f2548b082bb9e5a10cf75275b9d318187483",
+  "workdir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk",
+  "reviewer": "local",
+  "decision": "pass",
+  "gate": {
+    "rule_version": "1.0.0",
+    "decision": "pass",
+    "target_commit": "9d69f2548b082bb9e5a10cf75275b9d318187483",
+    "evidence_file": "test-report.json",
+    "evidence_commit": "9d69f2548b082bb9e5a10cf75275b9d318187483",
+    "reasons": [],
+    "findings": [],
+    "required_presence": [
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_insufficient_balance",
+        "exists": true,
+        "skipped": false,
+        "line": 20
+      },
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_non_positive_pages",
+        "exists": true,
+        "skipped": false,
+        "line": 28
+      },
+      {
+        "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+        "file": "tests/test_service.py",
+        "name": "test_cancel_refunds_queued_job",
+        "exists": true,
+        "skipped": false,
+        "line": 35
+      },
+      {
+        "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+        "file": "tests/test_service.py",
+        "name": "test_top_up_rejects_non_positive",
+        "exists": true,
+        "skipped": false,
+        "line": 52
+      },
+      {
+        "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+        "file": "tests/test_service.py",
+        "name": "test_create_user_rejects_blank_name",
+        "exists": true,
+        "skipped": false,
+        "line": 59
+      },
+      {
+        "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+        "file": "tests/test_cli.py",
+        "name": "test_cli_submit_insufficient",
+        "exists": true,
+        "skipped": false,
+        "line": 15
+      },
+      {
+        "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+        "file": "tests/test_web.py",
+        "name": "test_web_create_user_and_reject_overdraft",
+        "exists": true,
+        "skipped": false,
+        "line": 10
+      }
+    ],
+    "rerun": {
+      "command": [
+        "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-v",
+        "--tb=line",
+        "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "tests/test_service.py::test_cancel_refunds_queued_job",
+        "tests/test_service.py::test_top_up_rejects_non_positive",
+        "tests/test_service.py::test_create_user_rejects_blank_name",
+        "tests/test_cli.py::test_cli_submit_insufficient",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      ],
+      "returncode": 0,
+      "results": {
+        "tests/test_service.py::test_submit_rejects_insufficient_balance": "passed",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+        "tests/test_service.py::test_cancel_refunds_queued_job": "passed",
+        "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+        "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+        "tests/test_cli.py::test_cli_submit_insufficient": "passed",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft": "passed"
+      }
+    }
+  },
+  "agent_review": {
+    "skill_name": "evidence-review",
+    "skill_version": "1.0.0",
+    "reviewer": "local",
+    "decision": "pass",
+    "summary": "证据绑定当前提交，必需测试和业务规则检查通过。",
+    "findings": [
+      {
+        "file": "required-tests.json",
+        "line": 1,
+        "type": "ok",
+        "severity": "low",
+        "evidence": "门禁未报告阻断项，diff 未显示额度规则被删除",
+        "suggested_action": "保留本次审查记录和测试命令输出"
+      }
+    ],
+    "diff_excerpt": "diff --git a/.cursor/skills/evidence-review/SKILL.md b/.cursor/skills/evidence-review/SKILL.md\nnew file mode 100644\nindex 0000000..1250705\n--- /dev/null\n+++ b/.cursor/skills/evidence-review/SKILL.md\n@@ -0,0 +1,26 @@\n+---\n+name: evidence-review\n+description: Reviews quota-desk changes for test-evidence binding, required tests, and business-rule regressions. Use when checking a pull request, sample diff, or CI evidence for the print-quota desk.\n+---\n+\n+# Evidence Review Skill v1.0.0\n+\n+审查 `quota-desk` 变更时使用本 Skill。先看提交证据和必需测试，再看业务规则。每条发现必须能定位到文件和行。\n+\n+完整规则见仓库内 `skills/evidence-review/SKILL.md` 与 `skills/evidence-review/reference.md`。\n+\n+## 必须输出的字段\n+\n+每条发现都要包含：\n+\n+- `file`：相对仓库根目录的路径\n+- `line`：从 1 开始的行号；整份证据问题可写 `1`\n+- `type`：发现类型，使用 `reference.md` 中的取值\n+- `severity`：`high` / `medium` / `low`\n+- `evidence`：引用的报告字段、测试名、diff 片段或命令\n+- `suggested_action`：下一步验证动作，例如复跑哪条测试、补哪份报告\n+\n+最后给出：\n+\n+- `decision`：`pass` / `block` / `human_review`\n+- `summary`：一两句说明\ndiff --git a/.github/workflows/evidence-gate.yml b/.github/workflows/evidence-gate.yml\nnew file mode 100644\nindex 0000000..de49f94\n--- /dev/null\n+++ b/.github/workflows/evidence-gate.yml\n@@ -0,0 +1,26 @@\n+name: evidence-gate\n+\n+on:\n+  push:\n+  pull_request:\n+\n+jobs:\n+  evidence-gate:\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 0\n+      - uses: actions/setup-python@v5\n+        with:\n+          python-version: \"3.11\"\n+      - name: Install\n+        run: python -m pip install -r requirements.txt\n+      - name: Run course CI\n+        run: python scripts/run_ci.py\n+      - name: Upload CI logs\n+        if: always()\n+        uses: actions/upload-artifact@v4\n+        with:\n+          name: evidence-gate-logs\n+          path: logs/ci\ndiff --git a/.gitignore b/.gitignore\nindex 0c9392d..9ec1dd4 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -6,8 +6,8 @@ __pycache__/\n htmlcov/\n data/store.json\n data/test-report.json\n-test-report.json\n-last-run.json\n+/test-report.json\n+/last-run.json\n .replay/\n *.log\n .DS_Store\ndiff --git a/README.md b/README.md\nindex 0ee1beb..2567a77 100644\n--- a/README.md\n+++ b/README.md\n@@ -2,7 +2,7 @@\n \n 这是人机交互课程 Final Project 4 的自研基线系统。窗口按页扣减额度，取消排队任务会退回页数。\n \n-本仓库第 1 阶段只固定基线：可运行代码、测试、提交历史、基线审查流程，以及开题样例。改进后的证据门禁在后续阶段接入。\n+本仓库实现课程任务四的自研质量增强流程：先固定基线，再用证据门禁和 Review Skill 审查变更。\n \n ## 环境\n \n@@ -34,6 +34,12 @@ python -m venv .venv\n \n 浏览器打开 http://127.0.0.1:8765\n \n+如果 8765 被系统占用或拒绝绑定，改用其他端口：\n+\n+```powershell\n+.\\.venv\\Scripts\\python.exe -m quota_desk.web --port 18080\n+```\n+\n ## 基线审查\n \n 旧流程不复跑测试，也不核对提交号。只要工作区里有一份自称 `passed` 的 `test-report.json`，就放行。\n@@ -43,6 +49,14 @@ python -m venv .venv\n .\\.venv\\Scripts\\python.exe scripts\\baseline_review.py --report test-report.json\n ```\n \n+## 改进流程\n+\n+```powershell\n+.\\.venv\\Scripts\\python.exe scripts\\replay_sample.py S01 --workflow improved\n+.\\.venv\\Scripts\\python.exe scripts\\run_ci.py\n+.\\.venv\\Scripts\\python.exe scripts\\run_paired_experiment.py --split all\n+```\n+\n ## 文档\n \n - [全过程拆分](docs/00-process.md)\ndiff --git a/docs/00-process.md b/docs/00-process.md\nindex 829050d..bc26de7 100644\n--- a/docs/00-process.md\n+++ b/docs/00-process.md\n@@ -5,7 +5,7 @@\n \n 课程要求把 Coding Agent 的改动，变成可审查、可验证、证据能对上当前提交的流程。下面按阶段拆开，每一步都有完成条件。\n \n-## 第 1 阶段：固定基线与标注规则（当前）\n+## 第 1 阶段：固定基线与标注规则（已完成）\n \n | 步骤 | 做什么 | 完成条件 |\n | --- | --- | --- |\n@@ -17,7 +17,7 @@\n | 1.6 样例与留出 | 准备 12 个独立变更，留出 4 个 | 6 个应阻断、6 个应通过；留出两类各 2 个 |\n | 1.7 标注规则 | 先写规则，再按规则打标签 | 规则文档冻结；留出样例在规则冻结前不用于改规则 |\n \n-## 第 2 阶段：改进流程、CI 与配对实验\n+## 第 2 阶段：改进流程、CI 与配对实验（已完成）\n \n | 步骤 | 做什么 | 完成条件 |\n | --- | --- | --- |\ndiff --git a/docs/01-kickoff.md b/docs/01-kickoff.md\nindex dc8a65d..ea6d667 100644\n--- a/docs/01-kickoff.md\n+++ b/docs/01-kickoff.md\n@@ -39,8 +39,8 @@\n \n 开题先固定两条可追溯样例，细节见 `samples/catalog.json`：\n \n-1. `S01`：删掉余额检查，却附上基线阶段那份通过报告。按标注规则应阻断。基线审查只看到 `status=passed`，会漏放。\n-2. `S02`：只改注释，测试实际通过，但报告写在 `last-run.json`。按标注规则应通过。基线审查找不到 `test-report.json`，会误阻。\n+1. `S01`：删掉余额检查，却附上基线阶段那份通过报告。按标注规则应阻断。基线审查只看到 `status=passed`，会漏放。目标提交见 `samples/catalog.json`。\n+2"
+  },
+  "human_review": null,
+  "checked_at": "2026-12-29T04:39:06.260748+00:00",
+  "commands": [
+    "python scripts/evidence_gate.py --workdir <workdir>",
+    "python scripts/agent_review.py --workdir <workdir> --reviewer local"
+  ]
+}
