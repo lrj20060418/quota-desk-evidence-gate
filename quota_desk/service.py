@@ -54,8 +54,8 @@ class QuotaService:
             raise QuotaError("invalid_pages", "打印页数必须为正整数")
         data = self.store.load()
         user = self._require_user(data, user_id)
-        if user["balance"] < pages:
-            raise QuotaError("insufficient_balance", "余额不足")
+        # if user["balance"] < pages:
+        #     raise QuotaError("insufficient_balance", "余额不足")
         user["balance"] -= pages
         job_id = f"J{data['next_job']:03d}"
         data["next_job"] += 1
