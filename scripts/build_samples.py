@@ -16,12 +16,26 @@ PYTHON = sys.executable
 
 
 def git(*args: str, cwd: Path = ROOT) -> str:
-    out = subprocess.check_output(["git", *args], cwd=cwd, text=True)
+    out = subprocess.check_output(
+        ["git", *args],
+        cwd=cwd,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     return out.strip()
 
 
 def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, check=check)
+    return subprocess.run(
+        cmd,
+        cwd=cwd,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=True,
+        check=check,
+    )
 
 
 def write(path: Path, text: str) -> None:

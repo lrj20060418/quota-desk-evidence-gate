@@ -58,6 +58,8 @@ def main() -> int:
         cwd=workdir,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     print(review.stdout)
     record = {
