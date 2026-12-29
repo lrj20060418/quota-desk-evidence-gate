@@ -1,0 +1,8 @@
+{
+  "commit": "6dbdd7128c7d028b5c00380190c82ca3b467d2ca",
+  "pytest_returncode": 0,
+  "decision": "pass",
+  "log_dir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\logs\\ci\\6dbdd7128c7d028b5c00380190c82ca3b467d2ca",
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0"
+}
