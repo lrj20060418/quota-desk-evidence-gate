@@ -3,7 +3,7 @@ name: evidence-review
 description: Reviews quota-desk changes for test-evidence binding, required tests, and business-rule regressions. Use when checking a pull request, sample diff, or CI evidence for the print-quota desk.
 ---
 
-# Evidence Review Skill v1.0.0
+# Evidence Review Skill v1.1.0
 
 审查 `quota-desk` 变更时使用本 Skill。先看提交证据和必需测试，再看业务规则。每条发现必须能定位到文件和行。
 

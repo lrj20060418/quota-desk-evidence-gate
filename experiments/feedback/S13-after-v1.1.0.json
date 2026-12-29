@@ -1,0 +1,8 @@
+{
+  "sample_id": "S13",
+  "rule_version": "1.1.0",
+  "target_commit": "be9d52ed764c56a4b1777e7b0f81ad0094bb6a37",
+  "decision": "block",
+  "record": "records/S13/change-record.json",
+  "before": "experiments/feedback/S13-before-v1.0.0.json"
+}

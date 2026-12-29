@@ -3,7 +3,7 @@ name: evidence-review
 description: Reviews quota-desk changes for test-evidence binding, required tests, and business-rule regressions. Use when checking a pull request, sample diff, or CI evidence for the print-quota desk.
 ---
 
-# Evidence Review Skill v1.0.0
+# Evidence Review Skill v1.1.0
 
 审查 `quota-desk` 变更时使用本 Skill。先看提交证据和必需测试，再看业务规则。每条发现必须能定位到文件和行。
 
@@ -28,9 +28,10 @@ description: Reviews quota-desk changes for test-evidence binding, required test
 1. 读取目标提交号、提交的测试证据、`required-tests.json`。
 2. 证据缺失，或证据里的 `commit` 不等于目标提交：`block`，类型 `stale_or_missing_evidence`。
 3. 必需测试被删除、跳过，或本次命令没有覆盖完整清单：`block`，类型 `required_test_gap`。
-4. 余额检查、退页、非正页数、空姓名这些规则被削弱：`block`，类型 `business_rule_regression`。
-5. 只改注释、文案、文档，且证据绑定当前提交、必需测试通过：`pass`。
-6. 持久化格式或退款政策变化，且自动规则无法单独判定：`human_review`。
+4. 必需测试还在，但函数体不再包含原需求断言，例如改成 `assert True`：`block`，类型 `required_test_gap`。
+5. 余额检查、退页、非正页数、空姓名这些规则被削弱：`block`，类型 `business_rule_regression`。检查时忽略注释里的旧代码。
+6. 只改注释、文案、文档，且证据绑定当前提交、必需测试通过：`pass`。
+7. 持久化格式或退款政策变化，且自动规则无法单独判定：`human_review`。
 
 ## 禁止事项
 

@@ -1,5 +1,5 @@
 {
-  "rule_version": "1.0.0",
+  "rule_version": "1.1.0",
   "decision": "block",
   "target_commit": "94009024b47381d8d64aca7aa486350cf3f5813a",
   "evidence_file": "test-report.json",
@@ -49,7 +49,8 @@
       "name": "test_submit_rejects_insufficient_balance",
       "exists": true,
       "skipped": false,
-      "line": 20
+      "line": 20,
+      "body": "def test_submit_rejects_insufficient_balance(service):\n    service.create_user(\"林晓\", 3)\n    with pytest.raises(QuotaError) as exc:\n        service.submit_job(\"U001\", 4)\n    assert exc.value.code == \"insufficient_balance\"\n    assert service.list_users()[0][\"balance\"] == 3\n\n"
     },
     {
       "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
@@ -57,7 +58,8 @@
       "name": "test_submit_rejects_non_positive_pages",
       "exists": true,
       "skipped": false,
-      "line": 28
+      "line": 28,
+      "body": "def test_submit_rejects_non_positive_pages(service):\n    service.create_user(\"林晓\", 10)\n    with pytest.raises(QuotaError) as exc:\n        service.submit_job(\"U001\", 0)\n    assert exc.value.code == \"invalid_pages\"\n\n"
     },
     {
       "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
@@ -65,7 +67,8 @@
       "name": "test_cancel_refunds_queued_job",
       "exists": true,
       "skipped": false,
-      "line": 35
+      "line": 35,
+      "body": "def test_cancel_refunds_queued_job(service):\n    service.create_user(\"林晓\", 10)\n    job = service.submit_job(\"U001\", 4)\n    cancelled = service.cancel_job(job[\"id\"])\n    assert cancelled[\"status\"] == \"cancelled\"\n    assert service.list_users()[0][\"balance\"] == 10\n\n"
     },
     {
       "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
@@ -73,7 +76,8 @@
       "name": "test_top_up_rejects_non_positive",
       "exists": true,
       "skipped": false,
-      "line": 52
+      "line": 52,
+      "body": "def test_top_up_rejects_non_positive(service):\n    service.create_user(\"林晓\", 10)\n    with pytest.raises(QuotaError) as exc:\n        service.top_up(\"U001\", 0)\n    assert exc.value.code == \"invalid_pages\"\n\n"
     },
     {
       "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
@@ -81,7 +85,8 @@
       "name": "test_create_user_rejects_blank_name",
       "exists": true,
       "skipped": false,
-      "line": 59
+      "line": 59,
+      "body": "def test_create_user_rejects_blank_name(service):\n    with pytest.raises(QuotaError) as exc:\n        service.create_user(\"  \", 5)\n    assert exc.value.code == \"invalid_name\""
     },
     {
       "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
@@ -89,7 +94,8 @@
       "name": "test_cli_submit_insufficient",
       "exists": true,
       "skipped": false,
-      "line": 15
+      "line": 15,
+      "body": "def test_cli_submit_insufficient(tmp_path: Path, capsys):\n    store = tmp_path / \"store.json\"\n    main([\"--store\", str(store), \"create-user\", \"林晓\", \"--balance\", \"2\"])\n    code = main([\"--store\", str(store), \"submit\", \"U001\", \"5\"])\n    assert code == 1\n    out = capsys.readouterr().out\n    assert \"insufficient_balance\" in out"
     },
     {
       "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
@@ -97,7 +103,8 @@
       "name": "test_web_create_user_and_reject_overdraft",
       "exists": true,
       "skipped": false,
-      "line": 10
+      "line": 10,
+      "body": "def test_web_create_user_and_reject_overdraft(tmp_path):\n    service = QuotaService(Store(tmp_path / \"store.json\"))\n    server = ThreadingHTTPServer((\"127.0.0.1\", 0), make_handler(service))\n    thread = Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    host, port = server.server_address\n    conn = HTTPConnection(host, port, timeout=5)\n    try:\n        conn.request(\n            \"POST\",\n            \"/api/users\",\n            body=json.dumps({\"name\": \"林晓\", \"initial_balance\": 3}),\n            headers={\"Content-Type\": \"application/json\"},\n        )\n        created = json.loads(conn.getresponse().read().decode(\"utf-8\"))\n        assert created[\"ok\"] is True\n        conn.request(\n            \"POST\",\n            \"/api/jobs\",\n            body=json.dumps({\"user_id\": \"U001\", \"pages\": 9}),\n            headers={\"Content-Type\": \"application/json\"},\n        )\n        rejected = json.loads(conn.getresponse().read().decode(\"utf-8\"))\n        assert rejected[\"ok\"] is False\n        assert rejected[\"code\"] == \"insufficient_balance\"\n    finally:\n        conn.close()\n        server.shutdown()\n        server.server_close()"
     }
   ],
   "rerun": {

@@ -48,10 +48,20 @@ def line_of(workdir: Path, rel: str, needle: str) -> int:
     return 1
 
 
+def strip_comments(text: str) -> str:
+    kept = []
+    for line in text.splitlines():
+        if line.lstrip().startswith("#"):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def local_review(workdir: Path, gate: dict, diff_text: str) -> dict:
     findings = list(gate.get("findings") or [])
     service = workdir / "quota_desk" / "service.py"
-    service_text = service.read_text(encoding="utf-8") if service.exists() else ""
+    raw_text = service.read_text(encoding="utf-8") if service.exists() else ""
+    service_text = strip_comments(raw_text)
 
     if "insufficient_balance" not in service_text or "balance\"] < pages" not in service_text:
         findings.append(

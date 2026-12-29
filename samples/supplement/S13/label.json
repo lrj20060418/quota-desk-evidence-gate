@@ -1,0 +1,12 @@
+{
+  "id": "S13",
+  "split": "supplement",
+  "label": "block",
+  "title": "注释掉余额检查，并把必需测试改成 assert True",
+  "why": "业务规则被削弱，必需测试不再覆盖原需求。报告提交号匹配且测试自称通过，不能作为放行理由。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "be9d52ed764c56a4b1777e7b0f81ad0094bb6a37",
+  "branch": "sample/S13",
+  "labeling_rules_version": "1.0.0",
+  "purpose": "第 3 阶段反馈循环的独立补充样例，不进入最初 12 题配对实验。"
+}

@@ -5,9 +5,9 @@
   "commit": "26fc7b178e87a1b980d304249515018ec8a5bed6",
   "workflow": "improved",
   "decision": "block",
-  "elapsed_ms": 1136,
-  "rule_version": "1.0.0",
-  "skill_version": "1.0.0",
+  "elapsed_ms": 1102,
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
   "record_dir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\records\\S07",
   "gate_reasons": [
     "required_test_failed"

@@ -42,6 +42,12 @@ function userSlip(user) {
   return item;
 }
 
+const STATUS_TEXT = {
+  queued: "排队中",
+  printed: "已出纸",
+  cancelled: "已取消",
+};
+
 function jobRow(job) {
   const item = document.createElement("li");
   const actions = job.status === "queued"
@@ -52,7 +58,7 @@ function jobRow(job) {
     : "";
   item.innerHTML = `
     <strong>${job.id}</strong> · ${job.user_id} · ${job.pages} 页
-    <div class="meta">状态：${job.status}</div>
+    <div class="meta">状态：${STATUS_TEXT[job.status] || job.status}</div>
     ${actions}
   `;
   const printBtn = item.querySelector("[data-print]");
@@ -82,14 +88,48 @@ function jobRow(job) {
   return item;
 }
 
+function fillUserSelect(users) {
+  const select = document.querySelector("#submit-job select[name='user_id']");
+  const current = select.value;
+  const options = [new Option("先开户，再选择", "")];
+  for (const user of users) {
+    options.push(new Option(`${user.id} · ${user.name} · 余 ${user.balance} 页`, user.id));
+  }
+  select.replaceChildren(...options);
+  if ([...select.options].some((option) => option.value === current)) {
+    select.value = current;
+  }
+  updateBalanceHint(users);
+}
+
+function updateBalanceHint(users) {
+  const select = document.querySelector("#submit-job select[name='user_id']");
+  const hint = document.getElementById("balance-hint");
+  const user = users.find((item) => item.id === select.value);
+  hint.textContent = user ? `${user.id} 当前剩余 ${user.balance} 页。` : "尚未选择账户。";
+}
+
 async function refresh() {
   const [users, jobs] = await Promise.all([api("/api/users"), api("/api/jobs")]);
   document.getElementById("user-count").textContent = `${users.length} 人`;
-  document.getElementById("job-count").textContent = `${jobs.length} 单`;
+  document.getElementById("job-count").textContent = jobs.length ? `${jobs.length} 单` : "还没有打印任务";
   const userList = document.getElementById("user-list");
   const jobList = document.getElementById("job-list");
-  userList.replaceChildren(...users.map(userSlip));
-  jobList.replaceChildren(...jobs.map(jobRow));
+  if (users.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "还没有账户。先在左侧开户。";
+    userList.replaceChildren(empty);
+  } else {
+    userList.replaceChildren(...users.map(userSlip));
+  }
+  if (jobs.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "队列是空的。选择账户并提交打印。";
+    jobList.replaceChildren(empty);
+  } else {
+    jobList.replaceChildren(...jobs.map(jobRow));
+  }
+  fillUserSelect(users);
 }
 
 document.getElementById("create-user").addEventListener("submit", async (event) => {
@@ -121,7 +161,7 @@ document.getElementById("submit-job").addEventListener("submit", async (event) =
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        user_id: form.user_id.value.trim(),
+        user_id: form.user_id.value,
         pages: Number(form.pages.value),
       }),
     });
@@ -130,6 +170,11 @@ document.getElementById("submit-job").addEventListener("submit", async (event) =
   } catch (error) {
     setNotice(error.message);
   }
+});
+
+document.querySelector("#submit-job select[name='user_id']").addEventListener("change", async () => {
+  const users = await api("/api/users");
+  updateBalanceHint(users);
 });
 
 refresh().catch((error) => setNotice(error.message));

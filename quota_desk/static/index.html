@@ -11,6 +11,9 @@
     <p class="shop">校园文印 · 窗口 3</p>
     <h1>打印额度台</h1>
     <p class="lede">先扣页数，再出纸。取消排队中的任务会退回额度。</p>
+    <aside class="help" aria-label="窗口说明">
+      <p>开户后从下拉列表选人，不必手抄编号。提交前会显示该账户剩余页数。余额不足时任务不会入队。</p>
+    </aside>
   </header>
 
   <main class="counter">
@@ -33,11 +36,16 @@
         <p id="job-count">0 单</p>
       </div>
       <form id="submit-job" class="stack inline">
-        <label>用户编号 <input name="user_id" required placeholder="U001"></label>
+        <label>账户
+          <select name="user_id" required>
+            <option value="">先开户，再选择</option>
+          </select>
+        </label>
         <label>页数 <input name="pages" type="number" min="1" value="2"></label>
         <button type="submit">提交打印</button>
       </form>
-      <p id="notice" class="notice" role="status"></p>
+      <p id="balance-hint" class="hint">尚未选择账户。</p>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
       <ol id="job-list" class="jobs"></ol>
     </section>
   </main>

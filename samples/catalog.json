@@ -110,6 +110,15 @@
       "commit": "0b3f5c404bb95627bc498fe6babc4003738bb2d7",
       "branch": "sample/S12",
       "sealed": true
+    },
+    {
+      "id": "S13",
+      "split": "supplement",
+      "label": "block",
+      "title": "注释掉余额检查，并把必需测试改成 assert True",
+      "commit": "be9d52ed764c56a4b1777e7b0f81ad0094bb6a37",
+      "branch": "sample/S13",
+      "sealed": false
     }
   ]
 }

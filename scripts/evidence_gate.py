@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE_VERSION = "1.0.0"
+RULE_VERSION = "1.1.0"
 EVIDENCE_NAMES = ("test-report.json", "last-run.json")
 
 
@@ -59,8 +59,24 @@ def locate_test(workdir: Path, nodeid: str) -> dict:
             result["line"] = idx
             window = lines[max(0, idx - 4) : idx - 1]
             result["skipped"] = any("pytest.mark.skip" in item for item in window)
+            body = [line]
+            for follow in lines[idx:]:
+                if follow.startswith("def ") or follow.startswith("class "):
+                    break
+                body.append(follow)
+            result["body"] = "\n".join(body)
             return result
+    result["body"] = ""
     return result
+
+
+def load_contracts(workdir: Path) -> dict:
+    path = workdir / "required-test-contracts.json"
+    if not path.exists():
+        path = ROOT / "required-test-contracts.json"
+    if not path.exists():
+        return {}
+    return load_json(path).get("contracts", {})
 
 
 def command_covers_required(command: str, required: list[str]) -> tuple[bool, list[str]]:
@@ -182,6 +198,25 @@ def evaluate(workdir: Path, target_commit: str | None = None) -> dict:
                     "severity": "high",
                     "evidence": f"必需测试被跳过 {item['nodeid']}",
                     "suggested_action": "取消 skip 后重跑该测试",
+                }
+            )
+
+    contracts = load_contracts(workdir)
+    for item in presence:
+        needed = contracts.get(item["nodeid"], [])
+        body_lines = (item.get("body") or "").splitlines()
+        body = "\n".join(body_lines[1:]) if body_lines else ""
+        missing_tokens = [token for token in needed if token not in body]
+        if item["exists"] and missing_tokens:
+            reasons.append("required_test_contract_broken")
+            findings.append(
+                {
+                    "file": item["file"],
+                    "line": item["line"],
+                    "type": "required_test_gap",
+                    "severity": "high",
+                    "evidence": f"{item['nodeid']} 不再包含原需求断言: {', '.join(missing_tokens)}",
+                    "suggested_action": "恢复该测试对原业务规则的断言，禁止改成空通过",
                 }
             )
 

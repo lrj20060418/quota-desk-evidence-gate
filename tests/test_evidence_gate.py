@@ -25,6 +25,19 @@ def test_partial_cli_command_misses_service_tests():
     assert "tests/test_service.py::test_submit_rejects_insufficient_balance" in missing
 
 
+def test_vacuous_required_test_loses_contract(tmp_path: Path):
+    test_file = tmp_path / "tests" / "test_service.py"
+    test_file.parent.mkdir()
+    test_file.write_text(
+        "def test_submit_rejects_insufficient_balance(service):\n    assert True\n",
+        encoding="utf-8",
+    )
+    found = locate_test(tmp_path, "tests/test_service.py::test_submit_rejects_insufficient_balance")
+    assert found["exists"] is True
+    body = "\n".join(found["body"].splitlines()[1:])
+    assert "insufficient_balance" not in body
+
+
 def test_locate_skipped_required_test(tmp_path: Path):
     test_file = tmp_path / "tests" / "test_service.py"
     test_file.parent.mkdir()

@@ -1,0 +1,23 @@
+{
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
+  "required_tests_file": "required-tests.json",
+  "required_test_contracts_file": "required-test-contracts.json",
+  "evidence_files": ["test-report.json", "last-run.json"],
+  "decisions": ["pass", "block", "human_review"],
+  "block_when": [
+    "evidence_missing",
+    "evidence_commit_mismatch",
+    "required_test_missing",
+    "required_test_skipped",
+    "required_test_not_covered",
+    "required_test_contract_broken",
+    "required_test_failed",
+    "rerun_failed"
+  ],
+  "human_review_when": [
+    "persistence_format_change",
+    "refund_policy_change_unclear"
+  ],
+  "changelog": "v1.1.0 adds required-test contracts and ignores commented-out business rules after S13 leaked through v1.0.0."
+}

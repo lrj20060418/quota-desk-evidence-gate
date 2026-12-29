@@ -63,3 +63,6 @@ python -m venv .venv
 - [第 1 阶段开题](docs/01-kickoff.md)
 - [基线流程与缺陷](docs/02-baseline.md)
 - [样例标注规则](docs/03-labeling-rules.md)
+- [问题与设计说明](docs/07-design.md)
+- [第 3 阶段报告](docs/08-phase3-report.md)
+- [复现验收](docs/09-reproduction.md)

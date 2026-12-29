@@ -5,9 +5,9 @@
   "commit": "9b482fc68af00e3d79042693522fb0f342f04def",
   "workflow": "improved",
   "decision": "pass",
-  "elapsed_ms": 1086,
-  "rule_version": "1.0.0",
-  "skill_version": "1.0.0",
+  "elapsed_ms": 1098,
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
   "record_dir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\records\\S04",
   "gate_reasons": [],
   "agent_summary": "证据绑定当前提交，必需测试和业务规则检查通过。"

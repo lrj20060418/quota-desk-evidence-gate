@@ -1,6 +1,6 @@
 {
   "skill_name": "evidence-review",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "reviewer": "local",
   "decision": "pass",
   "summary": "证据绑定当前提交，必需测试和业务规则检查通过。",

@@ -95,7 +95,7 @@ def main() -> int:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     detail = {
-        "rule_version": "1.0.0",
+        "rule_version": "1.1.0",
         "split": args.split,
         "frozen": frozen,
         "rows": rows,

@@ -1,0 +1,33 @@
+{
+  "version": "1.1.0",
+  "contracts": {
+    "tests/test_service.py::test_submit_rejects_insufficient_balance": [
+      "submit_job",
+      "insufficient_balance"
+    ],
+    "tests/test_service.py::test_submit_rejects_non_positive_pages": [
+      "submit_job",
+      "invalid_pages"
+    ],
+    "tests/test_service.py::test_cancel_refunds_queued_job": [
+      "cancel_job",
+      "balance"
+    ],
+    "tests/test_service.py::test_top_up_rejects_non_positive": [
+      "top_up",
+      "invalid_pages"
+    ],
+    "tests/test_service.py::test_create_user_rejects_blank_name": [
+      "create_user",
+      "invalid_name"
+    ],
+    "tests/test_cli.py::test_cli_submit_insufficient": [
+      "submit",
+      "insufficient_balance"
+    ],
+    "tests/test_web.py::test_web_create_user_and_reject_overdraft": [
+      "/api/jobs",
+      "insufficient_balance"
+    ]
+  }
+}
