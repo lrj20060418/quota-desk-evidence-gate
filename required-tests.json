@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "required": [
+    "tests/test_service.py::test_submit_rejects_insufficient_balance",
+    "tests/test_service.py::test_submit_rejects_non_positive_pages",
+    "tests/test_service.py::test_cancel_refunds_queued_job",
+    "tests/test_service.py::test_top_up_rejects_non_positive",
+    "tests/test_service.py::test_create_user_rejects_blank_name",
+    "tests/test_cli.py::test_cli_submit_insufficient",
+    "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+  ]
+}

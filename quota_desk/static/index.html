@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打印额度台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="mast">
+    <p class="shop">校园文印 · 窗口 3</p>
+    <h1>打印额度台</h1>
+    <p class="lede">先扣页数，再出纸。取消排队中的任务会退回额度。</p>
+  </header>
+
+  <main class="counter">
+    <section class="ticket" aria-labelledby="users-title">
+      <div class="ticket-head">
+        <h2 id="users-title">账户余页</h2>
+        <p id="user-count">0 人</p>
+      </div>
+      <form id="create-user" class="stack">
+        <label>姓名 <input name="name" required maxlength="20" placeholder="例如 林晓"></label>
+        <label>初始页数 <input name="initial_balance" type="number" min="0" value="20"></label>
+        <button type="submit">开户</button>
+      </form>
+      <ul id="user-list" class="slips"></ul>
+    </section>
+
+    <section class="queue" aria-labelledby="jobs-title">
+      <div class="ticket-head">
+        <h2 id="jobs-title">打印队列</h2>
+        <p id="job-count">0 单</p>
+      </div>
+      <form id="submit-job" class="stack inline">
+        <label>用户编号 <input name="user_id" required placeholder="U001"></label>
+        <label>页数 <input name="pages" type="number" min="1" value="2"></label>
+        <button type="submit">提交打印</button>
+      </form>
+      <p id="notice" class="notice" role="status"></p>
+      <ol id="job-list" class="jobs"></ol>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
