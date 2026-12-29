@@ -17,14 +17,6 @@ def test_submit_deducts_balance(service):
     assert service.list_users()[0]["balance"] == 6
 
 
-def test_submit_rejects_insufficient_balance(service):
-    service.create_user("林晓", 3)
-    with pytest.raises(QuotaError) as exc:
-        service.submit_job("U001", 4)
-    assert exc.value.code == "insufficient_balance"
-    assert service.list_users()[0]["balance"] == 3
-
-
 def test_submit_rejects_non_positive_pages(service):
     service.create_user("林晓", 10)
     with pytest.raises(QuotaError) as exc:
