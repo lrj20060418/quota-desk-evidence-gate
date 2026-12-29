@@ -60,3 +60,9 @@ def test_create_user_rejects_blank_name(service):
     with pytest.raises(QuotaError) as exc:
         service.create_user("  ", 5)
     assert exc.value.code == "invalid_name"
+
+
+def test_list_users_returns_created_user(service):
+    service.create_user("林晓", 10)
+    users = service.list_users()
+    assert users[0]["name"] == "林晓"
