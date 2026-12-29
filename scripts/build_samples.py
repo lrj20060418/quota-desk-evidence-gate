@@ -39,11 +39,11 @@ def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.Comp
 
 
 def write(path: Path, text: str) -> None:
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(text.encode("utf-8"))
 
 
 def read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return path.read_bytes().decode("utf-8")
 
 
 def replace_once(path: Path, old: str, new: str) -> None:
@@ -351,7 +351,7 @@ def main() -> int:
         else:
             evidence_fresh(commit, evidence_dir)
 
-        diff = git("diff", f"{BASELINE_TAG}...{commit}")
+        diff = git("-c", "core.autocrlf=false", "diff", f"{BASELINE_TAG}...{commit}")
         write(sample_dir / "change.diff", diff + ("\n" if diff else ""))
         label = {
             "id": spec["id"],
