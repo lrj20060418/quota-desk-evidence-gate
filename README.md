@@ -49,3 +49,5 @@ python -m venv .venv
 - [第 1 阶段开题](docs/01-kickoff.md)
 - [基线流程与缺陷](docs/02-baseline.md)
 - [样例标注规则](docs/03-labeling-rules.md)
+
+窗口操作时，先开户再提交打印。
