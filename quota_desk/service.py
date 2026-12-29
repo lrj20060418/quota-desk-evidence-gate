@@ -75,8 +75,7 @@ class QuotaService:
         if job["status"] != "queued":
             raise QuotaError("invalid_status", "只能取消排队中的任务")
         job["status"] = "cancelled"
-        user = self._require_user(data, job["user_id"])
-        user["balance"] += job["pages"]
+        self._require_user(data, job["user_id"])
         self.store.save(data)
         return job
 
