@@ -27,5 +27,5 @@ class Store:
     def save(self, data: dict[str, Any]) -> None:
         tmp = self.path.with_suffix(".tmp")
         with tmp.open("w", encoding="utf-8") as fh:
-            json.dump(data, fh, ensure_ascii=False, indent=2)
+            json.dump(data, fh, ensure_ascii=False, indent=2, sort_keys=True)
         tmp.replace(self.path)
