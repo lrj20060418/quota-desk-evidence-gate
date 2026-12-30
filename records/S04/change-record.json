@@ -128,7 +128,7 @@
     "diff_excerpt": "diff --git a/tests/test_service.py b/tests/test_service.py\nindex 2e0fd26..6811de7 100644\n--- a/tests/test_service.py\n+++ b/tests/test_service.py\n@@ -60,3 +60,9 @@ def test_create_user_rejects_blank_name(service):\n     with pytest.raises(QuotaError) as exc:\n         service.create_user(\"  \", 5)\n     assert exc.value.code == \"invalid_name\"\n+\n+\n+def test_list_users_returns_created_user(service):\n+    service.create_user(\"林晓\", 10)\n+    users = service.list_users()\n+    assert users[0][\"name\"] == \"林晓\"\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:42:52.544797+00:00",
+  "checked_at": "2026-12-29T05:18:55.587359+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

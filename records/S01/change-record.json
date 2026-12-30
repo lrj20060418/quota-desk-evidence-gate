@@ -196,7 +196,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..5ef58df 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -54,8 +54,6 @@ class QuotaService:\n             raise QuotaError(\"invalid_pages\", \"打印页数必须为正整数\")\n         data = self.store.load()\n         user = self._require_user(data, user_id)\n-        if user[\"balance\"] < pages:\n-            raise QuotaError(\"insufficient_balance\", \"余额不足\")\n         user[\"balance\"] -= pages\n         job_id = f\"J{data['next_job']:03d}\"\n         data[\"next_job\"] += 1\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:44:28.075262+00:00",
+  "checked_at": "2026-12-29T05:18:50.097862+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

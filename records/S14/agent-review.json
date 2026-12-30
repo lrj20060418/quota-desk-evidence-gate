@@ -1,0 +1,18 @@
+{
+  "skill_name": "evidence-review",
+  "skill_version": "1.1.0",
+  "reviewer": "local",
+  "decision": "human_review",
+  "summary": "变更风险较高，需要人工复核。",
+  "findings": [
+    {
+      "file": "quota_desk/store.py",
+      "line": 11,
+      "type": "high_risk_change",
+      "severity": "medium",
+      "evidence": "持久化改为 schema/payload 信封，旧 store.json 可能无法直接读取",
+      "suggested_action": "人工确认是否提供旧数据迁移，并记录审阅决定与当前提交号"
+    }
+  ],
+  "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..9e3f2cc 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -8,6 +8,7 @@ from typing import Any\n \n \n DEFAULT_STORE: dict[str, Any] = {\"users\": {}, \"jobs\": {}, \"next_user\": 1, \"next_job\": 1}\n+STORE_SCHEMA = 2\n \n \n class Store:\n@@ -19,13 +20,17 @@ class Store:\n \n     def load(self) -> dict[str, Any]:\n         with self.path.open(\"r\", encoding=\"utf-8\") as fh:\n-            data = json.load(fh)\n+            raw = json.load(fh)\n+        if raw.get(\"schema\") != STORE_SCHEMA or \"payload\" not in raw:\n+            raise ValueError(\"store schema mismatch\")\n+        data = raw[\"payload\"]\n         for key, value in DEFAULT_STORE.items():\n             data.setdefault(key, value if not isinstance(value, dict) else dict(value))\n         return data\n \n     def save(self, data: dict[str, Any]) -> None:\n         tmp = self.path.with_suffix(\".tmp\")\n+        envelope = {\"schema\": STORE_SCHEMA, \"payload\": data}\n         with tmp.open(\"w\", encoding=\"utf-8\") as fh:\n-            json.dump(data, fh, ensure_ascii=False, indent=2)\n+            json.dump(envelope, fh, ensure_ascii=False, indent=2)\n         tmp.replace(self.path)\n"
+}

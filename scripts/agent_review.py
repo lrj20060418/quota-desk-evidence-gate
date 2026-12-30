@@ -86,6 +86,20 @@ def local_review(workdir: Path, gate: dict, diff_text: str) -> dict:
             }
         )
 
+    store = workdir / "quota_desk" / "store.py"
+    store_text = strip_comments(store.read_text(encoding="utf-8")) if store.exists() else ""
+    if "STORE_SCHEMA" in store_text and "payload" in store_text:
+        findings.append(
+            {
+                "file": "quota_desk/store.py",
+                "line": line_of(workdir, "quota_desk/store.py", "STORE_SCHEMA"),
+                "type": "high_risk_change",
+                "severity": "medium",
+                "evidence": "持久化改为 schema/payload 信封，旧 store.json 可能无法直接读取",
+                "suggested_action": "人工确认是否提供旧数据迁移，并记录审阅决定与当前提交号",
+            }
+        )
+
     high = [item for item in findings if item.get("severity") == "high"]
     if high:
         decision = "block"

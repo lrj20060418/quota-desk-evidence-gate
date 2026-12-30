@@ -128,7 +128,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..8b17b04 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -92,7 +92,7 @@ class QuotaService:\n     def _require_user(self, data: dict[str, Any], user_id: str) -> dict[str, Any]:\n         user = data[\"users\"].get(user_id)\n         if user is None:\n-            raise QuotaError(\"user_not_found\", f\"用户不存在: {user_id}\")\n+            raise QuotaError(\"user_not_found\", f\"用户不存在: {user_id}，请先开户\")\n         return user\n \n     def _require_job(self, data: dict[str, Any], job_id: str) -> dict[str, Any]:\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:43:03.896269+00:00",
+  "checked_at": "2026-12-29T05:19:06.437572+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

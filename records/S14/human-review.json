@@ -1,0 +1,11 @@
+{
+  "sample_id": "S14",
+  "decision": "defer",
+  "reason": "存储改成 schema/payload 信封后，旧 store.json 读取会失败。当前提交没有迁移脚本，也没有覆盖旧数据读取的测试。暂缓合并，直到补上迁移，并在提交 5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa 上复验。",
+  "reviewer_role": "组内审阅",
+  "reviewed_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
+  "reviewed_at": "2026-12-29T05:19:30.357528+00:00",
+  "queue_status": "reviewed"
+}

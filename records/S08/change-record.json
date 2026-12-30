@@ -139,7 +139,7 @@
     "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..ce602f4 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -1,4 +1,4 @@\n-\"\"\"JSON 持久化。\"\"\"\n+\"\"\"JSON 持久化。写入时先落临时文件再替换。\"\"\"\n \n from __future__ import annotations\n \n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:42:59.959298+00:00",
+  "checked_at": "2026-12-29T05:19:02.668608+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

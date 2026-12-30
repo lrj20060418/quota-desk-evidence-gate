@@ -119,6 +119,15 @@
       "commit": "be9d52ed764c56a4b1777e7b0f81ad0094bb6a37",
       "branch": "sample/S13",
       "sealed": false
+    },
+    {
+      "id": "S14",
+      "split": "supplement",
+      "label": "human_review",
+      "title": "把持久化改成 schema/payload 信封",
+      "commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+      "branch": "sample/S14",
+      "sealed": false
     }
   ]
 }

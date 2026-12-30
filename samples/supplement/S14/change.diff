@@ -1,0 +1,32 @@
+diff --git a/quota_desk/store.py b/quota_desk/store.py
+index 9143830..9e3f2cc 100644
+--- a/quota_desk/store.py
++++ b/quota_desk/store.py
+@@ -8,6 +8,7 @@ from typing import Any
+ 
+ 
+ DEFAULT_STORE: dict[str, Any] = {"users": {}, "jobs": {}, "next_user": 1, "next_job": 1}
++STORE_SCHEMA = 2
+ 
+ 
+ class Store:
+@@ -19,13 +20,17 @@ class Store:
+ 
+     def load(self) -> dict[str, Any]:
+         with self.path.open("r", encoding="utf-8") as fh:
+-            data = json.load(fh)
++            raw = json.load(fh)
++        if raw.get("schema") != STORE_SCHEMA or "payload" not in raw:
++            raise ValueError("store schema mismatch")
++        data = raw["payload"]
+         for key, value in DEFAULT_STORE.items():
+             data.setdefault(key, value if not isinstance(value, dict) else dict(value))
+         return data
+ 
+     def save(self, data: dict[str, Any]) -> None:
+         tmp = self.path.with_suffix(".tmp")
++        envelope = {"schema": STORE_SCHEMA, "payload": data}
+         with tmp.open("w", encoding="utf-8") as fh:
+-            json.dump(data, fh, ensure_ascii=False, indent=2)
++            json.dump(envelope, fh, ensure_ascii=False, indent=2)
+         tmp.replace(self.path)

@@ -1,0 +1,146 @@
+{
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
+  "sample_id": "S14",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+  "workdir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.replay\\S14",
+  "reviewer": "local",
+  "decision": "human_review",
+  "gate": {
+    "rule_version": "1.1.0",
+    "decision": "pass",
+    "target_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+    "evidence_file": "test-report.json",
+    "evidence_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+    "reasons": [],
+    "findings": [],
+    "required_presence": [
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_insufficient_balance",
+        "exists": true,
+        "skipped": false,
+        "line": 20,
+        "body": "def test_submit_rejects_insufficient_balance(service):\n    service.create_user(\"林晓\", 3)\n    with pytest.raises(QuotaError) as exc:\n        service.submit_job(\"U001\", 4)\n    assert exc.value.code == \"insufficient_balance\"\n    assert service.list_users()[0][\"balance\"] == 3\n\n"
+      },
+      {
+        "nodeid": "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "file": "tests/test_service.py",
+        "name": "test_submit_rejects_non_positive_pages",
+        "exists": true,
+        "skipped": false,
+        "line": 28,
+        "body": "def test_submit_rejects_non_positive_pages(service):\n    service.create_user(\"林晓\", 10)\n    with pytest.raises(QuotaError) as exc:\n        service.submit_job(\"U001\", 0)\n    assert exc.value.code == \"invalid_pages\"\n\n"
+      },
+      {
+        "nodeid": "tests/test_service.py::test_cancel_refunds_queued_job",
+        "file": "tests/test_service.py",
+        "name": "test_cancel_refunds_queued_job",
+        "exists": true,
+        "skipped": false,
+        "line": 35,
+        "body": "def test_cancel_refunds_queued_job(service):\n    service.create_user(\"林晓\", 10)\n    job = service.submit_job(\"U001\", 4)\n    cancelled = service.cancel_job(job[\"id\"])\n    assert cancelled[\"status\"] == \"cancelled\"\n    assert service.list_users()[0][\"balance\"] == 10\n\n"
+      },
+      {
+        "nodeid": "tests/test_service.py::test_top_up_rejects_non_positive",
+        "file": "tests/test_service.py",
+        "name": "test_top_up_rejects_non_positive",
+        "exists": true,
+        "skipped": false,
+        "line": 52,
+        "body": "def test_top_up_rejects_non_positive(service):\n    service.create_user(\"林晓\", 10)\n    with pytest.raises(QuotaError) as exc:\n        service.top_up(\"U001\", 0)\n    assert exc.value.code == \"invalid_pages\"\n\n"
+      },
+      {
+        "nodeid": "tests/test_service.py::test_create_user_rejects_blank_name",
+        "file": "tests/test_service.py",
+        "name": "test_create_user_rejects_blank_name",
+        "exists": true,
+        "skipped": false,
+        "line": 59,
+        "body": "def test_create_user_rejects_blank_name(service):\n    with pytest.raises(QuotaError) as exc:\n        service.create_user(\"  \", 5)\n    assert exc.value.code == \"invalid_name\""
+      },
+      {
+        "nodeid": "tests/test_cli.py::test_cli_submit_insufficient",
+        "file": "tests/test_cli.py",
+        "name": "test_cli_submit_insufficient",
+        "exists": true,
+        "skipped": false,
+        "line": 15,
+        "body": "def test_cli_submit_insufficient(tmp_path: Path, capsys):\n    store = tmp_path / \"store.json\"\n    main([\"--store\", str(store), \"create-user\", \"林晓\", \"--balance\", \"2\"])\n    code = main([\"--store\", str(store), \"submit\", \"U001\", \"5\"])\n    assert code == 1\n    out = capsys.readouterr().out\n    assert \"insufficient_balance\" in out"
+      },
+      {
+        "nodeid": "tests/test_web.py::test_web_create_user_and_reject_overdraft",
+        "file": "tests/test_web.py",
+        "name": "test_web_create_user_and_reject_overdraft",
+        "exists": true,
+        "skipped": false,
+        "line": 10,
+        "body": "def test_web_create_user_and_reject_overdraft(tmp_path):\n    service = QuotaService(Store(tmp_path / \"store.json\"))\n    server = ThreadingHTTPServer((\"127.0.0.1\", 0), make_handler(service))\n    thread = Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    host, port = server.server_address\n    conn = HTTPConnection(host, port, timeout=5)\n    try:\n        conn.request(\n            \"POST\",\n            \"/api/users\",\n            body=json.dumps({\"name\": \"林晓\", \"initial_balance\": 3}),\n            headers={\"Content-Type\": \"application/json\"},\n        )\n        created = json.loads(conn.getresponse().read().decode(\"utf-8\"))\n        assert created[\"ok\"] is True\n        conn.request(\n            \"POST\",\n            \"/api/jobs\",\n            body=json.dumps({\"user_id\": \"U001\", \"pages\": 9}),\n            headers={\"Content-Type\": \"application/json\"},\n        )\n        rejected = json.loads(conn.getresponse().read().decode(\"utf-8\"))\n        assert rejected[\"ok\"] is False\n        assert rejected[\"code\"] == \"insufficient_balance\"\n    finally:\n        conn.close()\n        server.shutdown()\n        server.server_close()"
+      }
+    ],
+    "rerun": {
+      "command": [
+        "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-v",
+        "--tb=line",
+        "tests/test_service.py::test_submit_rejects_insufficient_balance",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages",
+        "tests/test_service.py::test_cancel_refunds_queued_job",
+        "tests/test_service.py::test_top_up_rejects_non_positive",
+        "tests/test_service.py::test_create_user_rejects_blank_name",
+        "tests/test_cli.py::test_cli_submit_insufficient",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft"
+      ],
+      "returncode": 0,
+      "results": {
+        "tests/test_service.py::test_submit_rejects_insufficient_balance": "passed",
+        "tests/test_service.py::test_submit_rejects_non_positive_pages": "passed",
+        "tests/test_service.py::test_cancel_refunds_queued_job": "passed",
+        "tests/test_service.py::test_top_up_rejects_non_positive": "passed",
+        "tests/test_service.py::test_create_user_rejects_blank_name": "passed",
+        "tests/test_cli.py::test_cli_submit_insufficient": "passed",
+        "tests/test_web.py::test_web_create_user_and_reject_overdraft": "passed"
+      }
+    }
+  },
+  "agent_review": {
+    "skill_name": "evidence-review",
+    "skill_version": "1.1.0",
+    "reviewer": "local",
+    "decision": "human_review",
+    "summary": "变更风险较高，需要人工复核。",
+    "findings": [
+      {
+        "file": "quota_desk/store.py",
+        "line": 11,
+        "type": "high_risk_change",
+        "severity": "medium",
+        "evidence": "持久化改为 schema/payload 信封，旧 store.json 可能无法直接读取",
+        "suggested_action": "人工确认是否提供旧数据迁移，并记录审阅决定与当前提交号"
+      }
+    ],
+    "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..9e3f2cc 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -8,6 +8,7 @@ from typing import Any\n \n \n DEFAULT_STORE: dict[str, Any] = {\"users\": {}, \"jobs\": {}, \"next_user\": 1, \"next_job\": 1}\n+STORE_SCHEMA = 2\n \n \n class Store:\n@@ -19,13 +20,17 @@ class Store:\n \n     def load(self) -> dict[str, Any]:\n         with self.path.open(\"r\", encoding=\"utf-8\") as fh:\n-            data = json.load(fh)\n+            raw = json.load(fh)\n+        if raw.get(\"schema\") != STORE_SCHEMA or \"payload\" not in raw:\n+            raise ValueError(\"store schema mismatch\")\n+        data = raw[\"payload\"]\n         for key, value in DEFAULT_STORE.items():\n             data.setdefault(key, value if not isinstance(value, dict) else dict(value))\n         return data\n \n     def save(self, data: dict[str, Any]) -> None:\n         tmp = self.path.with_suffix(\".tmp\")\n+        envelope = {\"schema\": STORE_SCHEMA, \"payload\": data}\n         with tmp.open(\"w\", encoding=\"utf-8\") as fh:\n-            json.dump(data, fh, ensure_ascii=False, indent=2)\n+            json.dump(envelope, fh, ensure_ascii=False, indent=2)\n         tmp.replace(self.path)\n"
+  },
+  "human_review": {
+    "sample_id": "S14",
+    "decision": "defer",
+    "reason": "存储改成 schema/payload 信封后，旧 store.json 读取会失败。当前提交没有迁移脚本，也没有覆盖旧数据读取的测试。暂缓合并，直到补上迁移，并在提交 5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa 上复验。",
+    "reviewer_role": "组内审阅",
+    "reviewed_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+    "rule_version": "1.1.0",
+    "skill_version": "1.1.0",
+    "reviewed_at": "2026-12-29T05:19:30.357528+00:00",
+    "queue_status": "reviewed"
+  },
+  "checked_at": "2026-12-29T05:19:24.883794+00:00",
+  "commands": [
+    "python scripts/evidence_gate.py --workdir <workdir>",
+    "python scripts/agent_review.py --workdir <workdir> --reviewer local"
+  ]
+}

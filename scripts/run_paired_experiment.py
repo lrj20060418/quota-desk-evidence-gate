@@ -69,6 +69,10 @@ def main() -> int:
     catalog = load_catalog()
     selected = []
     for item in catalog["samples"]:
+        if item["split"] == "supplement":
+            continue
+        if item["split"] == "supplement":
+            continue
         if args.split == "all":
             selected.append(item)
         elif args.split == "dev" and item["split"] in {"kickoff", "dev"}:

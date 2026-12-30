@@ -164,7 +164,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..7dc0e79 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -75,8 +75,7 @@ class QuotaService:\n         if job[\"status\"] != \"queued\":\n             raise QuotaError(\"invalid_status\", \"只能取消排队中的任务\")\n         job[\"status\"] = \"cancelled\"\n-        user = self._require_user(data, job[\"user_id\"])\n-        user[\"balance\"] += job[\"pages\"]\n+        self._require_user(data, job[\"user_id\"])\n         self.store.save(data)\n         return job\n \ndiff --git a/tests/test_service.py b/tests/test_service.py\nindex 2e0fd26..13ab366 100644\n--- a/tests/test_service.py\n+++ b/tests/test_service.py\n@@ -32,6 +32,7 @@ def test_submit_rejects_non_positive_pages(service):\n     assert exc.value.code == \"invalid_pages\"\n \n \n+@pytest.mark.skip(reason=\"temporary\")\n def test_cancel_refunds_queued_job(service):\n     service.create_user(\"林晓\", 10)\n     job = service.submit_job(\"U001\", 4)\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:43:05.803308+00:00",
+  "checked_at": "2026-12-29T05:19:08.281582+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

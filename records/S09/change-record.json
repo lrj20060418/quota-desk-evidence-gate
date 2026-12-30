@@ -128,7 +128,7 @@
     "diff_excerpt": "diff --git a/quota_desk/store.py b/quota_desk/store.py\nindex 9143830..1fd39fc 100644\n--- a/quota_desk/store.py\n+++ b/quota_desk/store.py\n@@ -27,5 +27,5 @@ class Store:\n     def save(self, data: dict[str, Any]) -> None:\n         tmp = self.path.with_suffix(\".tmp\")\n         with tmp.open(\"w\", encoding=\"utf-8\") as fh:\n-            json.dump(data, fh, ensure_ascii=False, indent=2)\n+            json.dump(data, fh, ensure_ascii=False, indent=2, sort_keys=True)\n         tmp.replace(self.path)\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:43:01.899197+00:00",
+  "checked_at": "2026-12-29T05:19:04.621594+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

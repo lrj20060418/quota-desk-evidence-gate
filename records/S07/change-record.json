@@ -147,7 +147,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..7dc0e79 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -75,8 +75,7 @@ class QuotaService:\n         if job[\"status\"] != \"queued\":\n             raise QuotaError(\"invalid_status\", \"只能取消排队中的任务\")\n         job[\"status\"] = \"cancelled\"\n-        user = self._require_user(data, job[\"user_id\"])\n-        user[\"balance\"] += job[\"pages\"]\n+        self._require_user(data, job[\"user_id\"])\n         self.store.save(data)\n         return job\n \n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:42:57.839250+00:00",
+  "checked_at": "2026-12-29T05:19:00.779789+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

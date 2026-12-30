@@ -1,7 +1,7 @@
 # 改进流程：证据门禁与 Review Skill
 
-规则版本：`1.0.0`  
-Skill 版本：`1.0.0`
+规则版本：`1.1.0`  
+Skill 版本：`1.1.0`
 
 ## 流程
 
@@ -34,6 +34,8 @@ flowchart LR
 ## 变更记录
 
 每次改进审查写入 `records/<sample_id>/change-record.json`，包含基线提交、目标提交、规则版本、门禁结果、审查意见和最终决定。
+
+决定为 `human_review` 时，用 `scripts/record_human_review.py` 写入审阅角色、决定、理由，以及审核时的提交号。记录文件是 `records/<sample_id>/human-review.json`。
 
 ## CI
 

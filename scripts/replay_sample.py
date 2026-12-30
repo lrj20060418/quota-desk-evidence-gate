@@ -136,11 +136,14 @@ def main() -> int:
     else:
         record = replay_improved(sample, workdir, sample_dir, args.reviewer)
 
-    expected_block = sample["label"] == "block"
-    decided_block = record["decision"] != "pass"
-    if expected_block and not decided_block:
+    expected = sample["label"]
+    actual = record["decision"]
+    if expected == "human_review":
+        if actual != "human_review":
+            print(f"{args.workflow} did not queue the human-review sample")
+    elif expected == "block" and actual == "pass":
         print(f"{args.workflow} leaked a should-block sample")
-    if (not expected_block) and decided_block:
+    elif expected == "pass" and actual != "pass":
         print(f"{args.workflow} false-blocked a should-pass sample")
     return 0
 

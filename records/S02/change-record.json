@@ -128,7 +128,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..b345cb1 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -1,4 +1,4 @@\n-\"\"\"打印额度业务规则。\"\"\"\n+\"\"\"打印额度业务规则。提交任务前会核对页数和余额。\"\"\"\n \n from __future__ import annotations\n \n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:44:25.769229+00:00",
+  "checked_at": "2026-12-29T05:18:52.029132+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

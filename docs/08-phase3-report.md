@@ -38,6 +38,16 @@
 
 适用范围是额度规则和测试证据这类可确定判断的变更。界面文案、注释可以放行。持久化格式或退款政策如果无法单独判定，应进入待人工复核。`1.1.0` 仍不能证明测试没有被改成更隐蔽的弱断言，契约目前检查的是关键字符串是否还在。
 
+## 补充样例：S14 进入人工复核
+
+正式 12 题没有样例进入人工复核队列。补充样例 `S14` 把 `quota_desk/store.py` 改成 `schema/payload` 信封：新文件写成 `{"schema": 2, "payload": ...}`，读取时若不是这个格式就抛错。目标提交 `5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa` 上，原有 11 条测试仍通过，证据提交号也匹配。
+
+基线流程只看到 `status=passed`，判定为通过，记录在 `samples/supplement/S14/baseline-replay.json`。改进流程的门禁同样通过，但本地审查发现持久化格式变化，给出 `human_review`。变更记录在 `records/S14/change-record.json`。
+
+组内审阅决定为 `defer`：暂缓合并，直到补上旧 `store.json` 迁移，并在同一提交上复验。审阅角色、理由和审核时提交号写在 `records/S14/human-review.json`。`reviewed_commit` 等于 `5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa`。
+
+`S09` 只给保存加上 `sort_keys=True`，改进流程仍判定为通过，说明人工复核检测针对的是 schema 信封，不是任意 `store.py` 改动。
+
 ## 复现验收
 
 应通过：`S02`，提交 `179ed7bb97bb77253ca9bcf41387e3718c53619c`
@@ -52,7 +62,14 @@
 .\.venv\Scripts\python.exe scripts\replay_sample.py S01 --workflow improved
 ```
 
-判定记录分别在 `samples/kickoff/S02/improved-replay.json` 与 `samples/kickoff/S01/improved-replay.json`。规则绑定方式：证据文件中的 `commit` 必须等于待审提交，重跑命令针对该工作区执行。
+待人工复核：`S14`，提交 `5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa`
+
+```powershell
+.\.venv\Scripts\python.exe scripts\replay_sample.py S14 --workflow improved
+.\.venv\Scripts\python.exe scripts\record_human_review.py --sample-id S14 --decision defer --reviewer-role 组内审阅 --reason "旧 store.json 无法按新格式读取，暂缓合并直到补上迁移。"
+```
+
+判定记录分别在 `samples/kickoff/S02/improved-replay.json`、`samples/kickoff/S01/improved-replay.json` 和 `records/S14/human-review.json`。规则绑定方式：证据文件中的 `commit` 必须等于待审提交，重跑命令针对该工作区执行。人工复核记录里的 `reviewed_commit` 必须等于审核时的目标提交。
 
 ## Nielsen 界面评估
 
@@ -64,4 +81,4 @@
 
 ## 小组复核
 
-样例标签和本次修正需要组员再交叉看一遍。当前提交包在本地仓库中，GitHub 远程地址还没有配置。
+样例标签和本次修正需要组员再交叉看一遍。组员可通过 GitHub 的 Fork 和 Pull Request 提交复核记录及个人贡献说明。

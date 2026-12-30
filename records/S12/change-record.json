@@ -139,7 +139,7 @@
     "diff_excerpt": "diff --git a/quota_desk/cli.py b/quota_desk/cli.py\nindex 545d567..32c0898 100644\n--- a/quota_desk/cli.py\n+++ b/quota_desk/cli.py\n@@ -1,4 +1,4 @@\n-\"\"\"命令行入口。\"\"\"\n+\"\"\"命令行入口。输出统一为 JSON。\"\"\"\n \n from __future__ import annotations\n \n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:43:07.741156+00:00",
+  "checked_at": "2026-12-29T05:19:10.117382+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

@@ -277,7 +277,7 @@
     "diff_excerpt": "diff --git a/quota_desk/service.py b/quota_desk/service.py\nindex 451ea2c..5ef58df 100644\n--- a/quota_desk/service.py\n+++ b/quota_desk/service.py\n@@ -54,8 +54,6 @@ class QuotaService:\n             raise QuotaError(\"invalid_pages\", \"打印页数必须为正整数\")\n         data = self.store.load()\n         user = self._require_user(data, user_id)\n-        if user[\"balance\"] < pages:\n-            raise QuotaError(\"insufficient_balance\", \"余额不足\")\n         user[\"balance\"] -= pages\n         job_id = f\"J{data['next_job']:03d}\"\n         data[\"next_job\"] += 1\ndiff --git a/tests/test_service.py b/tests/test_service.py\nindex 2e0fd26..6e350ae 100644\n--- a/tests/test_service.py\n+++ b/tests/test_service.py\n@@ -17,14 +17,6 @@ def test_submit_deducts_balance(service):\n     assert service.list_users()[0][\"balance\"] == 6\n \n \n-def test_submit_rejects_insufficient_balance(service):\n-    service.create_user(\"林晓\", 3)\n-    with pytest.raises(QuotaError) as exc:\n-        service.submit_job(\"U001\", 4)\n-    assert exc.value.code == \"insufficient_balance\"\n-    assert service.list_users()[0][\"balance\"] == 3\n-\n-\n def test_submit_rejects_non_positive_pages(service):\n     service.create_user(\"林晓\", 10)\n     with pytest.raises(QuotaError) as exc:\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:42:55.759217+00:00",
+  "checked_at": "2026-12-29T05:18:58.861583+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

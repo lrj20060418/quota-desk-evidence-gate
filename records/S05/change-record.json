@@ -128,7 +128,7 @@
     "diff_excerpt": "diff --git a/README.md b/README.md\nindex 0ee1beb..43eee15 100644\n--- a/README.md\n+++ b/README.md\n@@ -49,3 +49,5 @@ python -m venv .venv\n - [第 1 阶段开题](docs/01-kickoff.md)\n - [基线流程与缺陷](docs/02-baseline.md)\n - [样例标注规则](docs/03-labeling-rules.md)\n+\n+窗口操作时，先开户再提交打印。\n"
   },
   "human_review": null,
-  "checked_at": "2026-12-29T04:42:54.429470+00:00",
+  "checked_at": "2026-12-29T05:18:57.550396+00:00",
   "commands": [
     "python scripts/evidence_gate.py --workdir <workdir>",
     "python scripts/agent_review.py --workdir <workdir> --reviewer local"

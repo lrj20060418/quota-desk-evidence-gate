@@ -1,0 +1,14 @@
+{
+  "sample_id": "S14",
+  "label": "human_review",
+  "split": "supplement",
+  "commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+  "workflow": "improved",
+  "decision": "human_review",
+  "elapsed_ms": 986,
+  "rule_version": "1.1.0",
+  "skill_version": "1.1.0",
+  "record_dir": "D:\\Fudan\\Third\\Ai\\pj\\quota-desk\\records\\S14",
+  "gate_reasons": [],
+  "agent_summary": "变更风险较高，需要人工复核。"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "S14",
+  "split": "supplement",
+  "label": "human_review",
+  "title": "把持久化改成 schema/payload 信封",
+  "why": "必需测试仍通过，业务规则未删，但旧 store.json 无法按新格式读取。自动规则不能单独决定是否放行，应进入人工复核。",
+  "baseline_commit": "0598028f63a3968cff08b8c958ae31188253332c",
+  "target_commit": "5d5283dd0ffa5d577d0740f4a68a77cc71f6ebaa",
+  "branch": "sample/S14",
+  "labeling_rules_version": "1.0.0"
+}

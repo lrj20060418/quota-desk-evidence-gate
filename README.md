@@ -53,9 +53,12 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\replay_sample.py S01 --workflow improved
+.\.venv\Scripts\python.exe scripts\replay_sample.py S14 --workflow improved
 .\.venv\Scripts\python.exe scripts\run_ci.py
 .\.venv\Scripts\python.exe scripts\run_paired_experiment.py --split all
 ```
+
+`S14` 应进入待人工复核。审阅决定用 `scripts/record_human_review.py` 写回，并绑定当时的提交号。
 
 ## 文档
 
